@@ -13,5 +13,18 @@
       "Edit(./content/canon/**)",
       "Bash(rm *)"
     ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/scripts/hooks/retro_check.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
   }
 }

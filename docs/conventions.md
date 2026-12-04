@@ -44,6 +44,7 @@ growing-with-nuno/            public: the system
 │   └─ decisions/
 ├─ templates/            book_spec (+ schema), illustrations.csv, listing.yaml, gates.md
 ├─ scripts/
+│   └─ hooks/            Claude Code hooks
 ├─ n8n/
 └─ content/               private repository, ignored by the public one
     ├─ canon/
@@ -66,9 +67,16 @@ growing-with-nuno/            public: the system
     │       ├─ art/prompts/   one file per illustration
     │       ├─ cover/cover.md
     │       ├─ release/listing.yaml
+    │       ├─ reviews/       review reports, YYYY-MM-DD-topic.md
     │       └─ gates.md
+    ├─ development/
+    │   ├─ matrix.csv         the 60-experience matrix, built book by book
+    │   └─ sessions/          one file per research conversation
+    ├─ handover/              handover.md (role map) + original ChatGPT role texts, never edited
+    ├─ gates.md               series gates (CD-B and later)
     ├─ marketing/
     └─ logs/
+        ├─ lessons.md         retrospectives (decision 0003)
         ├─ image-costs.csv
         └─ usage/
 ```
@@ -161,6 +169,8 @@ Book paths in this table are inside `content/books/Bnn-slug/`.
 | `stage-editorial` skill | `manuscript/`, `book_spec.json`, planned rows of `illustrations.csv` |
 | `stage-art` skill | `art/` in the repository; `art/` in Drive through scripts |
 | `stage-release` skill | `release/listing.yaml`, `cover/cover.md` |
+| `child-development-specialist` skill | `content/development/` |
+| Project manager | System files (skills, agents, checklists, scripts, templates, docs) under decision 0003; a book's `gates.md` and `reviews/`; `content/gates.md`; `content/handover/`; `content/logs/` |
 | `verifier` agent | Nothing. Its summary goes to `gates.md` |
 | Juani | `content/canon/series.yaml` and every gate approval |
 
@@ -186,7 +196,7 @@ Book paths in this table are inside `content/books/Bnn-slug/`.
 
 - Juani runs every git command.
 - Creative work and business data are committed in `content/`. System changes are committed in the root.
-- Message format: `<scope>: <what>`. In `content/` the scope is a book id (`B02`), `canon`, `marketing` or `logs`. In the root it is `docs`, `scripts`, `templates`, `n8n` or `chore`. Example: `B02: G2 approved`.
+- Message format: `<scope>: <what>`. In `content/` the scope is a book id (`B02`), `canon`, `development`, `handover`, `marketing` or `logs`. In the root it is `docs`, `scripts`, `templates`, `n8n` or `chore`. Example: `B02: G2 approved`.
 
 ## Decision records
 

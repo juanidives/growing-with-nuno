@@ -4,26 +4,37 @@ Stages, gates and the status of the tools for each stage. Update this file when 
 
 ## Project manager
 
-The `project-manager` skill runs every session: it reports status, drives each stage, builds missing tools and keeps this file current.
+The `project-manager` skill runs every session: it reports status, drives each stage, builds missing tools, keeps this file current and runs the learning loop (decision 0003).
 
 ## Stages
 
 | Stage | Gate | Skill | Checklists for the verifier | Status |
 | --- | --- | --- | --- | --- |
 | Brief | G1 | `stage-development` | `check-canon` | Ready |
-| Manuscript | G2 | `stage-editorial` | `check-canon`, `check-literary` | Build before the manuscript work starts |
+| Manuscript | G2 | `stage-editorial` | `check-canon`, `check-literary`; then agent `literary-reviewer` | Build before the manuscript work starts |
 | Art calibration | G3a | `stage-art` | `check-canon`, `check-visual` | Build before G3a; needs the image scripts |
 | Illustrations | G3b | `stage-art` | `check-canon`, `check-visual` | Same as G3a |
 | Layout | Part of G4 | none | Preflight script | Generalize the B01 build script |
 | Release | G4 | `stage-release` | `check-canon`, `kdp-metadata` | Build before G4 |
+
+## Specialists and support
+
+From the ChatGPT handover (`content/handover/handover.md`, build order approved 2026-12-04).
+
+| Tool | Type | Used for | Status |
+| --- | --- | --- | --- |
+| `child-development-specialist` | Skill | Research conversations; the development matrix | Ready |
+| `literary-reviewer` | Agent | Independent literary review at G2 and G4 | Build with `stage-editorial` |
+| `marketing` | Skill | B01 launch and later campaigns | Build when Juani starts the B01 launch |
+| `worldbuilding`, `brand-studio`, `finance` | Skills | After the pilot | Not started |
 
 ## How to build a missing tool
 
 1. Build it right before its stage starts, not earlier. Using it on a real book shows what is missing.
 2. Follow the format of `stage-development` (skill) and `check-canon` (checklist).
 3. Keep skills generic. They point to `content/canon/` and never copy creative details (decision 0001).
-4. One file at a time. Juani reviews. Juani commits.
-5. After each gate, update the skill with what Juani approved or rejected. This is how the system learns.
+4. Build without stopping; the `verifier` checks it against decision 0001; Juani reviews in a batch at the next gate and commits (decision 0003).
+5. After each gate, update the skill with what Juani approved or rejected, and log it in `content/logs/lessons.md`. This is how the system learns.
 
 ## Pending items
 
@@ -31,10 +42,11 @@ The `project-manager` skill runs every session: it reports status, drives each s
 - **Art method:** generate drafts at low quality; the final is a new render that uses the chosen draft as a reference image. Reach print resolution by vectorizing or upscaling, or by generating at print size. Decide at G3a with 3 calibration scenes.
 - **Vector option for line art:** test GPT Image 2.6 with `output_format: svg` at G3a. A vector file prints at any size, with no upscaling. Compare it with the PNG method on the same calibration scenes.
 - **Image budget:** prepaid credit in the image API account, auto-recharge off. The amount for the pilot is in `content/books/B02-grandpas-garden/gates.md`. The API key goes in `.env` when G3a starts.
+- **Autonomy, later:** scheduled runs that advance the next step and notify Juani on WhatsApp only at gates (decision 0003, point 5).
 - **Scripts:** `image_gen` (logs every call to `content/logs/image-costs.csv`), `vectorize`, `build` (generalize the B01 build script, found in `B01-source.zip` in the B01 release folder in Drive), `preflight`.
 - **Usage:** save a Claude usage snapshot to `content/logs/usage/` when each gate closes.
 - **n8n:** gate notifications during the pilot. Export the workflow JSON to `n8n/`.
-- **KDP:** confirm the reading age before the B02 listing (canon says 4 to 8; the B01 keyword used 3 to 9).
-- **Format:** ratify the proposed 0.5 in safety margin.
+- **KDP:** confirm the reading age against the canon before the B02 listing.
+- **Format:** ratify the proposed safety margin in `content/canon/format.md`.
 - **Drive:** delete candidates 30 days after a book goes live.
 - **Portfolio:** turn this repository's README into a case study after the B02 pilot, with the numbers Juani chooses to publish.

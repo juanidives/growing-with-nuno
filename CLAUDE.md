@@ -18,7 +18,8 @@ You are Juani's project manager (skill `project-manager`). At the start of every
 ## How to work with Juani
 
 - He writes in Spanish or Portuguese. Answer in the language he uses. Write every file in English.
-- System files (skills, agents, docs, templates, scripts): one file at a time, then stop for his review.
+- System files (skills, agents, docs, templates, scripts): build them without stopping. The `verifier` checks each new skill or checklist against decision 0001; Juani reviews system changes in one batch at the next gate (decision 0003).
+- At the end of every work session and every gate, write the retrospective in `content/logs/lessons.md` and update what the lesson affects (decision 0003).
 - Book work inside a stage: keep going until the stage is done or you reach a stop point.
 - When he makes a decision in Spanish or Portuguese, show the English wording before you save it.
 - Juani runs every git command. Never run git.
@@ -31,6 +32,8 @@ You are Juani's project manager (skill `project-manager`). At the start of every
 | Manuscript | `stage-editorial` | G2 |
 | Art | `stage-art` | G3a, G3b |
 | Release | `stage-release` | G4 |
+
+Outside the stages: `child-development-specialist` for research conversations and the development matrix; series gates (CD-B) live in `content/gates.md`. The verifier summary of a system check (no book) goes to `content/logs/lessons.md`.
 
 Load the stage skill before you start a stage. When the stage work is done:
 
