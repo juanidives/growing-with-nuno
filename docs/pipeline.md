@@ -1,0 +1,35 @@
+# Pipeline
+
+Stages, gates and the status of the tools for each stage. Update this file when a tool is built or a pending item is closed.
+
+## Stages
+
+| Stage | Gate | Skill | Checklists for the verifier | Status |
+| --- | --- | --- | --- | --- |
+| Brief | G1 | `stage-development` | `check-canon` | Ready |
+| Manuscript | G2 | `stage-editorial` | `check-canon`, `check-literary` | Build before the manuscript work starts |
+| Art calibration | G3a | `stage-art` | `check-canon`, `check-visual` | Build before G3a; needs the image scripts |
+| Illustrations | G3b | `stage-art` | `check-canon`, `check-visual` | Same as G3a |
+| Layout | Part of G4 | none | Preflight script | Generalize the B01 build script |
+| Release | G4 | `stage-release` | `check-canon`, `kdp-metadata` | Build before G4 |
+
+## How to build a missing tool
+
+1. Build it right before its stage starts, not earlier. Using it on a real book shows what is missing.
+2. Follow the format of `stage-development` (skill) and `check-canon` (checklist).
+3. Keep skills generic. They point to `content/canon/` and never copy creative details (decision 0001).
+4. One file at a time. Juani reviews. Juani commits.
+5. After each gate, update the skill with what Juani approved or rejected. This is how the system learns.
+
+## Pending items
+
+- **check-visual:** choose between the 10-point editorial standard (`content/canon/style/art-direction.md`) and the 5-point quick check agreed for the pilot: the character is recognizable, no serious anatomy errors, closed lines, no grays, nothing cut at the margins.
+- **Art method:** generate drafts at low quality; the final is a new render that uses the chosen draft as a reference image. Reach print resolution by vectorizing or upscaling, or by generating at print size. Decide at G3a with 3 calibration scenes.
+- **Image budget:** prepaid credit in the image API account, auto-recharge off. The amount for the pilot is in `content/books/B02-grandpas-garden/gates.md`. The API key goes in `.env` when G3a starts.
+- **Scripts:** `image_gen` (logs every call to `content/logs/image-costs.csv`), `vectorize`, `build` (generalize the B01 build script, found in `B01-source.zip` in the B01 release folder in Drive), `preflight`.
+- **Usage:** save a Claude usage snapshot to `content/logs/usage/` when each gate closes.
+- **n8n:** gate notifications during the pilot. Export the workflow JSON to `n8n/`.
+- **KDP:** confirm the reading age before the B02 listing (canon says 4 to 8; the B01 keyword used 3 to 9).
+- **Format:** ratify the proposed 0.5 in safety margin.
+- **Drive:** delete candidates 30 days after a book goes live.
+- **Portfolio:** turn this repository's README into a case study after the B02 pilot, with the numbers Juani chooses to publish.
