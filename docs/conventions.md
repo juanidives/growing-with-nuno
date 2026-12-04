@@ -121,6 +121,7 @@ A stage folder exists only in the home that has files for it. Folders never star
 | Gate | `G1` to `G4` | `G3a`, `G3b` |
 | Release | `YYYY-MM-DD` | `release/2027-01-15/` |
 | Decision record | `nnnn-slug` | `0001-public-system-private-content.md` |
+| Branch | `bNN/gX-stage` or `sys/slug` | `b02/g1-brief` |
 
 - Codes are uppercase (`B02`, `S007`, `CB001`). Slugs are lowercase, with hyphens, no spaces, no accents.
 - The candidate `c` is lowercase so it never looks like the cover `C`.
@@ -178,7 +179,7 @@ Book paths in this table are inside `content/books/Bnn-slug/`.
 
 ## Versions, freezing and cleanup
 
-- Text is versioned by Git. Commit when each gate closes.
+- Text is versioned by Git. A gate closes when Juani merges its pull request.
 - Candidates are never edited. They are deleted 30 days after the book goes live; the prompt and the cost stay in the repository.
 - A final illustration changes only with a decision in `gates.md`.
 - A release folder is frozen. A new upload to KDP is a new dated folder.
@@ -192,9 +193,15 @@ Book paths in this table are inside `content/books/Bnn-slug/`.
 - Notifications go to WhatsApp through Evolution API.
 - Workflows are exported as JSON to `n8n/`. URLs and tokens live in `.env`, never inside the JSON.
 
-## Commits
+## Branches, commits and pull requests
 
-- Juani runs every git command.
+Decision 0004.
+
+- Work happens on a branch, never on `main`: `bNN/gX-stage` for a stage (`b02/g1-brief`), `sys/<slug>` for system work outside a stage. Same branch name in the root and in `content/` when both change.
+- Agents commit and push freely on their branch. Forbidden: commit on or push to `main`, force push, `rebase`, `reset --hard`, `commit --amend`, deleting branches, merging. `scripts/hooks/git_guard.py` blocks them.
+- A branch with 20 commits or 48 hours without a pull request stops, and Juani is told.
+- At the end of a stage: the verifier checks the public diff against decision 0001, then one pull request per repository that changed. Title `B02 · G1 · Brief` (system work: `SYS · <what>`); body with what changed, the verifier report and the decision Juani must take.
+- Juani approves by merging. Comments are read with `gh` and fixed on the same branch.
 - Creative work and business data are committed in `content/`. System changes are committed in the root.
 - Message format: `<scope>: <what>`. In `content/` the scope is a book id (`B02`), `canon`, `development`, `handover`, `marketing` or `logs`. In the root it is `docs`, `scripts`, `templates`, `n8n` or `chore`. Example: `B02: G2 approved`.
 

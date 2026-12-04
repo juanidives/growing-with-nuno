@@ -45,7 +45,7 @@ From the ChatGPT handover (`content/handover/handover.md`, build order approved 
 - **Autonomy, later:** scheduled runs that advance the next step and notify Juani on WhatsApp only at gates (decision 0003, point 5).
 - **Scripts:** `image_gen` (logs every call to `content/logs/image-costs.csv`), `vectorize`, `build` (generalize the B01 build script, found in `B01-source.zip` in the B01 release folder in Drive), `preflight`.
 - **Usage:** save a Claude usage snapshot to `content/logs/usage/` when each gate closes.
-- **n8n:** gate notifications during the pilot. Export the workflow JSON to `n8n/`.
+- **n8n:** gate notifications during the pilot, and a WhatsApp notice when a pull request opens or a branch reaches the limit of decision 0004 (GitHub webhook to n8n to Evolution API). Export the workflow JSON to `n8n/`.
 - **KDP:** confirm the reading age against the canon before the B02 listing.
 - **Format:** ratify the proposed safety margin in `content/canon/format.md`.
 - **Drive:** delete candidates 30 days after a book goes live.
