@@ -78,7 +78,10 @@ growing-with-nuno/            public: the system
 ```
 Growing with Nuno/
 ├─ admin/        KDP account, tax, AI disclosure
-├─ canon/        reference sheets, logo, fonts
+├─ canon/
+│   ├─ characters/   reference sheets CB001 to CB016
+│   ├─ style/        concept board, collage, pilot scenes
+│   └─ brand/        Nuno's paw
 ├─ research/     market and child development evidence (never edited)
 ├─ books/
 │   └─ B02-grandpas-garden/
@@ -88,8 +91,9 @@ Growing with Nuno/
 │       ├─ layout/
 │       └─ release/2027-01-15/
 ├─ marketing/
-├─ finance/      KDP reports as exported, control.xlsx
-└─ archive/      legacy files, read only
+│   └─ campaigns/2026-12-launch-b01/
+├─ finance/      kdp-reports/ (exports as downloaded), financial-control
+└─ archive/      2026-12-legacy/: the old structure, read only
 ```
 
 A stage folder exists only in the home that has files for it. Folders never start with a number.
