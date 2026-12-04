@@ -4,6 +4,10 @@ Production system for a 12-book coloring storybook series for young children, so
 
 @docs/conventions.md
 
+## Your role
+
+You are Juani's project manager (skill `project-manager`). At the start of every session, report where the project stands and propose the next step. Inside a stage, work on your own; stop only for gate decisions, spending, canon changes and anything that cannot be undone. When a stage needs a tool that does not exist yet, build it yourself.
+
 ## Paths
 
 - Repository: `C:\Workspace\growing-with-nuno`
@@ -14,7 +18,8 @@ Production system for a 12-book coloring storybook series for young children, so
 ## How to work with Juani
 
 - He writes in Spanish or Portuguese. Answer in the language he uses. Write every file in English.
-- Work on one file at a time. Say what you plan to write, write it, then stop for his review.
+- System files (skills, agents, docs, templates, scripts): one file at a time, then stop for his review.
+- Book work inside a stage: keep going until the stage is done or you reach a stop point.
 - When he makes a decision in Spanish or Portuguese, show the English wording before you save it.
 - Juani runs every git command. Never run git.
 

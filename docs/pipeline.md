@@ -2,6 +2,10 @@
 
 Stages, gates and the status of the tools for each stage. Update this file when a tool is built or a pending item is closed.
 
+## Project manager
+
+The `project-manager` skill runs every session: it reports status, drives each stage, builds missing tools and keeps this file current.
+
 ## Stages
 
 | Stage | Gate | Skill | Checklists for the verifier | Status |
@@ -25,6 +29,7 @@ Stages, gates and the status of the tools for each stage. Update this file when 
 
 - **check-visual:** choose between the 10-point editorial standard (`content/canon/style/art-direction.md`) and the 5-point quick check agreed for the pilot: the character is recognizable, no serious anatomy errors, closed lines, no grays, nothing cut at the margins.
 - **Art method:** generate drafts at low quality; the final is a new render that uses the chosen draft as a reference image. Reach print resolution by vectorizing or upscaling, or by generating at print size. Decide at G3a with 3 calibration scenes.
+- **Vector option for line art:** test GPT Image 2.6 with `output_format: svg` at G3a. A vector file prints at any size, with no upscaling. Compare it with the PNG method on the same calibration scenes.
 - **Image budget:** prepaid credit in the image API account, auto-recharge off. The amount for the pilot is in `content/books/B02-grandpas-garden/gates.md`. The API key goes in `.env` when G3a starts.
 - **Scripts:** `image_gen` (logs every call to `content/logs/image-costs.csv`), `vectorize`, `build` (generalize the B01 build script, found in `B01-source.zip` in the B01 release folder in Drive), `preflight`.
 - **Usage:** save a Claude usage snapshot to `content/logs/usage/` when each gate closes.
