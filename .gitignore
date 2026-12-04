@@ -1,0 +1,22 @@
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+__pycache__/
+*.pyc
+.venv/
+
+_tmp/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Images and PDFs live in Google Drive
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.pdf
+*.zip
+*.mp4
