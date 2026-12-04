@@ -1,0 +1,37 @@
+{
+  "$schema": "../../../templates/book_spec.schema.json",
+  "id": "B00",
+  "slug": "sample-book",
+  "series": "Series Name",
+  "title": "Sample Title",
+  "subtitle": "",
+  "author": "Author Name",
+  "language": "en-US",
+  "stage": "brief",
+  "gates": { "G1": null, "G2": null, "G3a": null, "G3b": null, "G4": null },
+  "front_matter": {
+    "copyright": [
+      "Copyright © YYYY Author Name",
+      "All rights reserved.",
+      "First Edition",
+      "ISBN: 000-00-00000-0"
+    ],
+    "dedication": "Dedication text.",
+    "welcome_title": "Welcome title",
+    "welcome": "Welcome text."
+  },
+  "scenes": [
+    { "id": "S001", "text": "Text of the first scene." },
+    { "id": "S002", "text": "Text of the second scene." }
+  ],
+  "activities": [
+    { "id": "A001", "title": "Activity title", "text": "Activity instructions." }
+  ],
+  "back_matter": {
+    "closing": "Closing line.",
+    "next_heading": "Next adventure heading",
+    "next_title": "Next book title",
+    "next_text": "Teaser for the next book.",
+    "next_signoff": "Sign-off line."
+  }
+}

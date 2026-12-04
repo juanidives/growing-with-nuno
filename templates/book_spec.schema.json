@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "book_spec.schema.json",
+  "title": "Book spec",
+  "description": "Single source of truth for one book. The order of scenes and activities is the page order.",
+  "type": "object",
+  "required": ["id", "slug", "series", "title", "author", "language", "stage", "gates", "front_matter", "scenes", "activities", "back_matter"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^B\\d{2}$" },
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "series": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "subtitle": { "type": "string" },
+    "author": { "type": "string", "minLength": 1 },
+    "language": { "type": "string", "pattern": "^[a-z]{2}-[A-Z]{2}$" },
+    "stage": { "enum": ["brief", "manuscript", "art", "layout", "release", "live"] },
+    "gates": {
+      "type": "object",
+      "required": ["G1", "G2", "G3a", "G3b", "G4"],
+      "additionalProperties": false,
+      "properties": {
+        "G1": { "$ref": "#/$defs/gateDate" },
+        "G2": { "$ref": "#/$defs/gateDate" },
+        "G3a": { "$ref": "#/$defs/gateDate" },
+        "G3b": { "$ref": "#/$defs/gateDate" },
+        "G4": { "$ref": "#/$defs/gateDate" }
+      }
+    },
+    "notes": { "type": "string" },
+    "front_matter": {
+      "type": "object",
+      "required": ["copyright", "dedication", "welcome_title", "welcome"],
+      "additionalProperties": false,
+      "properties": {
+        "copyright": { "type": "array", "items": { "type": "string" } },
+        "dedication": { "type": "string" },
+        "welcome_title": { "type": "string" },
+        "welcome": { "type": "string" }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^S\\d{3}$" },
+          "text": { "type": "string" }
+        }
+      }
+    },
+    "activities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "text"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^A\\d{3}$" },
+          "title": { "type": "string" },
+          "text": { "type": "string" }
+        }
+      }
+    },
+    "back_matter": {
+      "type": "object",
+      "required": ["closing", "next_heading", "next_title", "next_text", "next_signoff"],
+      "additionalProperties": false,
+      "properties": {
+        "closing": { "type": "string" },
+        "next_heading": { "type": "string" },
+        "next_title": { "type": "string" },
+        "next_text": { "type": "string" },
+        "next_signoff": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "gateDate": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+      ]
+    }
+  }
+}

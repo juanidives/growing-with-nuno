@@ -1,0 +1,4 @@
+illustration_id,type,description,characters,location,status,chosen_candidate,model,quality,attempts,cost_usd,updated
+B00-S001,scene,Short description of what the illustration shows,hero;parent,L01,planned,,,,0,0.00,2026-01-01
+B00-A001,activity,Short description of the activity art,hero,,planned,,,,0,0.00,2026-01-01
+B00-C001,cover,Front cover art,hero,L01,planned,,,,0,0.00,2026-01-01

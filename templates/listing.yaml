@@ -1,0 +1,35 @@
+book: B00
+marketplace: amazon.com
+format: paperback
+language: English
+title: ""
+subtitle: ""
+series:
+  name: ""
+  number: null
+edition: 1
+author: ""
+contributors: []
+description: |
+  Book description.
+publishing_rights: own
+reading_age:
+  min: null
+  max: null
+sexually_explicit: false
+keywords: []          # up to 7
+categories: []        # up to 3
+ai_generated:         # KDP Content tab: none or the extent selected in each dropdown
+  text: none
+  images: none
+  translations: none
+isbn: ""
+print:
+  trim: 8.5 x 8.5 in
+  ink_and_paper: black and white, white paper
+  bleed: false
+  cover_finish: matte
+  page_count: 84
+pricing:
+  amazon.com: null
+release_date: null

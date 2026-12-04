@@ -42,7 +42,7 @@ growing-with-nuno/            public: the system
 │   ├─ conventions.md
 │   ├─ pipeline.md
 │   └─ decisions/
-├─ templates/
+├─ templates/            book_spec (+ schema), illustrations.csv, listing.yaml, gates.md
 ├─ scripts/
 ├─ n8n/
 └─ content/               private repository, ignored by the public one
@@ -135,7 +135,9 @@ Each illustration is one row in `art/illustrations.csv`.
 | `placed` | Used in a layout build |
 | `blocked` | The scene does not work and must be simplified |
 
-Columns: `illustration_id, type, page, scene, characters, location, status, chosen_candidate, model, quality, attempts, cost_usd, updated`.
+Columns: `illustration_id, type, description, characters, location, status, chosen_candidate, model, quality, attempts, cost_usd, updated`.
+
+Page order is not stored here. It comes from the order of `scenes` and `activities` in `book_spec.json`, validated by `templates/book_spec.schema.json`.
 
 ## Book stages and gates
 
