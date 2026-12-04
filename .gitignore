@@ -1,3 +1,6 @@
+# Private content repository (docs/decisions/0001)
+content/
+
 .env
 .env.*
 !.env.example
