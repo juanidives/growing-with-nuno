@@ -1,0 +1,179 @@
+# Conventions
+
+Rules for every person and agent in this project. To change a rule, write a decision record first (see the last section).
+
+## Principles
+
+1. Each piece of data has one home. No copies "just in case".
+2. The file type decides the home: text in Git, images and PDFs in Google Drive, secrets in `.env`.
+3. Anything an agent must read is a real file (md, json, yaml, csv, png). Never a Google Doc or Google Sheet.
+4. Raw output is never edited. A version is history, not a copy.
+5. Same book, same path in both homes.
+6. n8n moves files and sends messages. It never decides, and it never holds prompts or business logic.
+7. Every structural change is written down as a decision record.
+
+## Language
+
+- Juani talks to agents in Spanish or Portuguese. Agents answer in the language he writes in.
+- Every file is written in English.
+- Book text is US English only.
+
+## Homes
+
+| Home | Holds |
+| --- | --- |
+| This repository | Canon, book specs, manuscripts, prompts, listings, gate decisions, scripts, n8n workflows, decision records, logs |
+| Google Drive | Reference images, candidates, final illustrations, PDFs, release files, marketing assets, KDP reports |
+| `.env` | API keys and webhook secrets. Agents never read it. |
+
+## Repository layout
+
+```
+growing-with-nuno/
+├─ CLAUDE.md
+├─ README.md
+├─ .claude/
+│   ├─ settings.json
+│   ├─ agents/verifier.md
+│   └─ skills/            one folder per skill, each with SKILL.md
+├─ canon/
+│   ├─ series.yaml        the 12 books: id, title, Nuno's age, development focus
+│   ├─ characters/        one file per character
+│   ├─ locations/         L01 to L08
+│   ├─ style/
+│   ├─ editorial.md
+│   ├─ brand.md
+│   ├─ child-development.md
+│   └─ references.csv     reference sheet id -> image file in Drive
+├─ books/
+│   └─ B02-grandpas-garden/
+│       ├─ book_spec.json
+│       ├─ brief/brief.md
+│       ├─ manuscript/manuscript.md
+│       ├─ art/illustrations.csv
+│       ├─ art/prompts/   one file per illustration
+│       ├─ cover/cover.md
+│       ├─ release/listing.yaml
+│       └─ gates.md
+├─ marketing/
+├─ templates/
+├─ scripts/
+├─ n8n/
+├─ docs/
+│   ├─ conventions.md
+│   ├─ pipeline.md
+│   └─ decisions/
+└─ logs/
+    ├─ image-costs.csv
+    └─ usage/
+```
+
+## Google Drive layout
+
+```
+Growing with Nuno/
+├─ admin/        KDP account, tax, AI disclosure
+├─ canon/        reference sheets, logo, fonts
+├─ research/     market and child development evidence (never edited)
+├─ books/
+│   └─ B02-grandpas-garden/
+│       ├─ art/candidates/
+│       ├─ art/final/
+│       ├─ cover/
+│       ├─ layout/
+│       └─ release/2027-01-15/
+├─ marketing/
+├─ finance/      KDP reports as exported, control.xlsx
+└─ archive/      legacy files, read only
+```
+
+A stage folder exists only in the home that has files for it. Folders never start with a number.
+
+## Names and identifiers
+
+| What | Format | Example |
+| --- | --- | --- |
+| Book | `Bnn-slug` | `B02-grandpas-garden` |
+| Scene | `Bnn-Snnn` | `B02-S007.png` |
+| Activity | `Bnn-Annn` | `B02-A003.png` |
+| Cover | `Bnn-Cnnn` | `B02-C001.png` |
+| Candidate | `Bnn-Snnn-cnn` | `B02-S007-c02.png` |
+| Prompt | `Bnn-Snnn.md` | `B02-S007.md` |
+| Character Bible sheet | `CBnnn-slug` | `CB001-nuno-first-year.png` |
+| Location | `Lnn-slug` | `L03-grandpas-garden.md` |
+| Gate | `G1` to `G4` | `G3a`, `G3b` |
+| Release | `YYYY-MM-DD` | `release/2027-01-15/` |
+| Decision record | `nnnn-slug` | `0001-text-in-git-binaries-in-drive.md` |
+
+- Codes are uppercase (`B02`, `S007`, `CB001`). Slugs are lowercase, with hyphens, no spaces, no accents.
+- The candidate `c` is lowercase so it never looks like the cover `C`.
+- Numbers keep their leading zeros so files sort correctly.
+- Names never carry a status or a version: no `final`, `v2`, `approved`.
+- A candidate number is never reused.
+- Translations add the language tag: `manuscript.pt-BR.md`, `listing.pt-BR.yaml`.
+
+## Illustration status
+
+Each illustration is one row in `art/illustrations.csv`.
+
+| Status | Meaning |
+| --- | --- |
+| `planned` | The row exists, with the scene taken from the manuscript |
+| `drafted` | Low-quality candidates exist |
+| `in_review` | Waiting for Juani's choice at G3b |
+| `approved` | Juani chose a candidate |
+| `final` | Rendered at final quality from the chosen candidate and passed the 5-point check |
+| `placed` | Used in a layout build |
+| `blocked` | The scene does not work and must be simplified |
+
+Columns: `illustration_id, type, page, scene, characters, location, status, chosen_candidate, model, quality, attempts, cost_usd, updated`.
+
+## Book stages and gates
+
+The current stage lives in `book_spec.json`. Gate decisions live in `gates.md`, with date and reason.
+
+| Gate | Closes | Juani decides |
+| --- | --- | --- |
+| G1 | Brief | Child development focus and the book's core experiences |
+| G2 | Manuscript | Text and book structure |
+| G3a | Art calibration | New reference sheets and the calibration scenes |
+| G3b | Illustrations | Final selection of every illustration |
+| G4 | Release | Layout, listing and whether to publish |
+
+## Who writes where
+
+| Writer | Writes only in |
+| --- | --- |
+| `stage-development` skill | `brief/` |
+| `stage-editorial` skill | `manuscript/`, `book_spec.json`, planned rows of `illustrations.csv` |
+| `stage-art` skill | `art/` in the repository; `art/` in Drive through scripts |
+| `stage-release` skill | `release/listing.yaml`, `cover/cover.md` |
+| `verifier` agent | Nothing. Its summary goes to `gates.md` |
+| Juani | `canon/series.yaml` and every gate approval |
+
+`canon/` changes only after Juani approves the change at a gate. The commit message names the gate.
+
+## Versions, freezing and cleanup
+
+- Text is versioned by Git. Commit when each gate closes.
+- Candidates are never edited. They are deleted 30 days after the book goes live; the prompt and the cost stay in the repository.
+- A final illustration changes only with a decision in `gates.md`.
+- A release folder is frozen. A new upload to KDP is a new dated folder.
+- `layout/` in Drive keeps only the latest build.
+- Claude Code deletes session logs after 30 days by default. Save a usage snapshot to `logs/usage/` when each gate closes.
+
+## n8n
+
+- Runs on `n8n.kailor.com.br`.
+- No language-model calls during the pilot.
+- Notifications go to WhatsApp through Evolution API.
+- Workflows are exported as JSON to `n8n/`. URLs and tokens live in `.env`, never inside the JSON.
+
+## Commits
+
+- Juani runs every git command.
+- Message format: `<scope>: <what>`. Scope is a book id (`B02`), `canon`, `docs`, `scripts`, `templates` or `n8n`. Example: `B02: G2 approved`.
+
+## Decision records
+
+One file per decision in `docs/decisions/`, named `nnnn-slug.md`, with five sections: Title, Status, Context, Decision, Consequences.
