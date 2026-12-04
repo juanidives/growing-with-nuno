@@ -48,9 +48,11 @@ growing-with-nuno/            public: the system
 └─ content/               private repository, ignored by the public one
     ├─ canon/
     │   ├─ series.yaml        the 12 books: id, title, Nuno's age, development focus
-    │   ├─ characters/        one file per character
-    │   ├─ locations/         L01 to L08
-    │   ├─ style/
+    │   ├─ characters/        roster.md + one file per approved character
+    │   ├─ locations/         atlas.md + L01 to L08
+    │   ├─ style/             art direction
+    │   ├─ symbols.md         recurring objects and their meaning
+    │   ├─ format.md          trim size, pagination, print specs
     │   ├─ editorial.md
     │   ├─ brand.md
     │   ├─ child-development.md
@@ -103,10 +105,10 @@ A stage folder exists only in the home that has files for it. Folders never star
 | Candidate | `Bnn-Snnn-cnn` | `B02-S007-c02.png` |
 | Prompt | `Bnn-Snnn.md` | `B02-S007.md` |
 | Character Bible sheet | `CBnnn-slug` | `CB001-nuno-first-year.png` |
-| Location | `Lnn-slug` | `L03-grandpas-garden.md` |
+| Location | `Lnn-slug` | `L02-grandparents-garden.md` |
 | Gate | `G1` to `G4` | `G3a`, `G3b` |
 | Release | `YYYY-MM-DD` | `release/2027-01-15/` |
-| Decision record | `nnnn-slug` | `0001-text-in-git-binaries-in-drive.md` |
+| Decision record | `nnnn-slug` | `0001-public-system-private-content.md` |
 
 - Codes are uppercase (`B02`, `S007`, `CB001`). Slugs are lowercase, with hyphens, no spaces, no accents.
 - The candidate `c` is lowercase so it never looks like the cover `C`.
