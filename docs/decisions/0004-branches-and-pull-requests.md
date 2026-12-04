@@ -17,7 +17,7 @@ GitHub already protects the public repository: the ruleset `protect-main` on the
 3. Before a pull request in the public repository, the `verifier` checks the diff against decision 0001: nothing creative and no business data outside `content/`.
 4. When the stage closes, the project manager opens one pull request per repository that changed, with `gh`. Title: `B02 · G1 · Brief` (system work: `SYS · <what>`). Body: what changed, the verifier report, and the decision Juani must take. The links go to Juani in the chat.
 5. Juani approves by merging. If he leaves comments, the agent reads them with `gh` and fixes on the same branch.
-6. Forbidden: committing on `main` or pushing to it, force push, rewriting history (`rebase`, `reset --hard`, `commit --amend`, `filter-branch`, `filter-repo`), deleting branches, and merging pull requests. A `PreToolUse` hook (`scripts/hooks/git_guard.py`) blocks these in both repositories; deny rules in `.claude/settings.json` are a second layer.
+6. Forbidden: committing on `main` or pushing to it, force push, rewriting history (`rebase`, `reset --hard`, `commit --amend`, `filter-branch`, `filter-repo`), deleting branches, merging pull requests, and showing the GitHub token (`gh auth token`, `gh auth status --show-token`). A `PreToolUse` hook (`scripts/hooks/git_guard.py`) blocks these in both repositories; deny rules in `.claude/settings.json` are a second layer.
 7. Limit: when a branch reaches 20 commits or 48 hours without a pull request, the agent stops and tells Juani. The hook enforces it at each commit.
 8. Later: a WhatsApp notice through n8n when a pull request opens or a branch reaches the limit (`docs/pipeline.md`).
 

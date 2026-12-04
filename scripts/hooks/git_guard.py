@@ -24,6 +24,7 @@ FORBIDDEN = [
     (rf"\bgit\b{SEG}\bupdate-ref\b{SEG}\s-d\b", "deleting a ref"),
     (r"\bgh\s+pr\s+merge\b", "merging a pull request (Juani merges)"),
     (r"\bgh\s+repo\s+delete\b", "deleting a repository"),
+    (r"\bgh\s+auth\s+(token|status\b[^;&|\n]*(--show-token|-t\b))", "showing the GitHub token"),
     (rf"\bgh\s+api\b{SEG}(\s-X\s*|\s--method[=\s]+)(POST|PUT|PATCH|DELETE)\b", "write call to the GitHub API"),
 ]
 
