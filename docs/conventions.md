@@ -11,6 +11,7 @@ Rules for every person and agent in this project. To change a rule, write a deci
 5. Same book, same path in both homes.
 6. n8n moves files and sends messages. It never decides, and it never holds prompts or business logic.
 7. Every structural change is written down as a decision record.
+8. Creative work and business data live only in `content/`, a private repository. Skills, agents and templates stay generic: they point to `content/canon/` and never copy creative details (decision 0001).
 
 ## Language
 
@@ -22,50 +23,52 @@ Rules for every person and agent in this project. To change a rule, write a deci
 
 | Home | Holds |
 | --- | --- |
-| This repository | Canon, book specs, manuscripts, prompts, listings, gate decisions, scripts, n8n workflows, decision records, logs |
+| Public repository (root) | The system: `CLAUDE.md`, docs, decision records, templates, scripts, n8n workflows, generic skills and agents |
+| Private repository (`content/`) | Canon, book specs, manuscripts, prompts, listings, gate decisions, marketing, logs |
 | Google Drive | Reference images, candidates, final illustrations, PDFs, release files, marketing assets, KDP reports |
 | `.env` | API keys and webhook secrets. Agents never read it. |
 
 ## Repository layout
 
 ```
-growing-with-nuno/
+growing-with-nuno/            public: the system
 ├─ CLAUDE.md
 ├─ README.md
 ├─ .claude/
 │   ├─ settings.json
 │   ├─ agents/verifier.md
 │   └─ skills/            one folder per skill, each with SKILL.md
-├─ canon/
-│   ├─ series.yaml        the 12 books: id, title, Nuno's age, development focus
-│   ├─ characters/        one file per character
-│   ├─ locations/         L01 to L08
-│   ├─ style/
-│   ├─ editorial.md
-│   ├─ brand.md
-│   ├─ child-development.md
-│   └─ references.csv     reference sheet id -> image file in Drive
-├─ books/
-│   └─ B02-grandpas-garden/
-│       ├─ book_spec.json
-│       ├─ brief/brief.md
-│       ├─ manuscript/manuscript.md
-│       ├─ art/illustrations.csv
-│       ├─ art/prompts/   one file per illustration
-│       ├─ cover/cover.md
-│       ├─ release/listing.yaml
-│       └─ gates.md
-├─ marketing/
-├─ templates/
-├─ scripts/
-├─ n8n/
 ├─ docs/
 │   ├─ conventions.md
 │   ├─ pipeline.md
 │   └─ decisions/
-└─ logs/
-    ├─ image-costs.csv
-    └─ usage/
+├─ templates/
+├─ scripts/
+├─ n8n/
+└─ content/               private repository, ignored by the public one
+    ├─ canon/
+    │   ├─ series.yaml        the 12 books: id, title, Nuno's age, development focus
+    │   ├─ characters/        one file per character
+    │   ├─ locations/         L01 to L08
+    │   ├─ style/
+    │   ├─ editorial.md
+    │   ├─ brand.md
+    │   ├─ child-development.md
+    │   └─ references.csv     reference sheet id -> image file in Drive
+    ├─ books/
+    │   └─ B02-grandpas-garden/
+    │       ├─ book_spec.json
+    │       ├─ brief/brief.md
+    │       ├─ manuscript/manuscript.md
+    │       ├─ art/illustrations.csv
+    │       ├─ art/prompts/   one file per illustration
+    │       ├─ cover/cover.md
+    │       ├─ release/listing.yaml
+    │       └─ gates.md
+    ├─ marketing/
+    └─ logs/
+        ├─ image-costs.csv
+        └─ usage/
 ```
 
 ## Google Drive layout
@@ -142,6 +145,8 @@ The current stage lives in `book_spec.json`. Gate decisions live in `gates.md`, 
 
 ## Who writes where
 
+Book paths in this table are inside `content/books/Bnn-slug/`.
+
 | Writer | Writes only in |
 | --- | --- |
 | `stage-development` skill | `brief/` |
@@ -149,9 +154,9 @@ The current stage lives in `book_spec.json`. Gate decisions live in `gates.md`, 
 | `stage-art` skill | `art/` in the repository; `art/` in Drive through scripts |
 | `stage-release` skill | `release/listing.yaml`, `cover/cover.md` |
 | `verifier` agent | Nothing. Its summary goes to `gates.md` |
-| Juani | `canon/series.yaml` and every gate approval |
+| Juani | `content/canon/series.yaml` and every gate approval |
 
-`canon/` changes only after Juani approves the change at a gate. The commit message names the gate.
+`content/canon/` changes only after Juani approves the change at a gate. The commit message names the gate.
 
 ## Versions, freezing and cleanup
 
@@ -160,7 +165,7 @@ The current stage lives in `book_spec.json`. Gate decisions live in `gates.md`, 
 - A final illustration changes only with a decision in `gates.md`.
 - A release folder is frozen. A new upload to KDP is a new dated folder.
 - `layout/` in Drive keeps only the latest build.
-- Claude Code deletes session logs after 30 days by default. Save a usage snapshot to `logs/usage/` when each gate closes.
+- Claude Code deletes session logs after 30 days by default. Save a usage snapshot to `content/logs/usage/` when each gate closes.
 
 ## n8n
 
@@ -172,7 +177,8 @@ The current stage lives in `book_spec.json`. Gate decisions live in `gates.md`, 
 ## Commits
 
 - Juani runs every git command.
-- Message format: `<scope>: <what>`. Scope is a book id (`B02`), `canon`, `docs`, `scripts`, `templates` or `n8n`. Example: `B02: G2 approved`.
+- Creative work and business data are committed in `content/`. System changes are committed in the root.
+- Message format: `<scope>: <what>`. In `content/` the scope is a book id (`B02`), `canon`, `marketing` or `logs`. In the root it is `docs`, `scripts`, `templates`, `n8n` or `chore`. Example: `B02: G2 approved`.
 
 ## Decision records
 

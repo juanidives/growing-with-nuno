@@ -8,7 +8,8 @@ Production system for a 12-book coloring storybook series for young children, so
 
 - Repository: `C:\Workspace\growing-with-nuno`
 - Google Drive root: `G:\Meu Drive\Projetos\Growing with Nuno`
-- A book uses the same folder name in both places: `books/Bnn-slug/`.
+- Private content repository: `content/` (decision 0001).
+- A book uses the same folder name in both places: `content/books/Bnn-slug/` here, `books/Bnn-slug/` in Drive.
 
 ## How to work with Juani
 
@@ -37,6 +38,7 @@ Load the stage skill before you start a stage. When the stage work is done:
 
 - Never read `.env`.
 - Never delete files in Google Drive.
-- Never edit `canon/` without Juani's approval at a gate.
+- Never edit `content/canon/` without Juani's approval at a gate.
+- Never copy creative details from `content/` into skills, agents, templates or any file outside `content/`.
 - Never generate images without Juani's go for that batch.
 - Never write outside the current stage's folders (see "Who writes where" in the conventions).

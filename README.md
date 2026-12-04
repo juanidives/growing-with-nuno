@@ -4,8 +4,9 @@ Production system for the *Growing with Nuno* coloring book series (12 books, Am
 
 | What | Where |
 | --- | --- |
-| Text: canon, book specs, manuscripts, prompts, listings, decisions | This repository |
-| Images and PDFs | Google Drive: `Growing with Nuno` |
-| Secrets | `.env` (never committed) |
+| The system: rules, decisions, templates, scripts, agents and skills | This repository |
+| Creative work and business data | A private repository, mounted as `content/` |
+| Images and PDFs | Google Drive |
+| Secrets | `.env` |
 
-Rules: `docs/conventions.md`
+Rules: `docs/conventions.md` · Decision records: `docs/decisions/`
