@@ -198,7 +198,7 @@ Book paths in this table are inside `content/books/Bnn-slug/`.
 Decision 0004.
 
 - Work happens on a branch, never on `main`: `bNN/gX-stage` for a stage (`b02/g1-brief`), `sys/<slug>` for system work outside a stage. Same branch name in the root and in `content/` when both change.
-- Agents commit and push freely on their branch. Forbidden: commit on or push to `main`, force push, `rebase`, `reset --hard`, `commit --amend`, deleting branches, merging. `scripts/hooks/git_guard.py` blocks them.
+- Agents commit and push freely on their branch. Forbidden: commit on or push to `main` (only `git pull --ff-only` there), force push, `rebase`, `reset --hard`, `commit --amend`, `filter-branch`, `filter-repo`, deleting branches or tags, merging, closing or approving pull requests, showing the GitHub token. `scripts/hooks/git_guard.py` blocks them.
 - A branch with 20 commits or 48 hours without a pull request stops, and Juani is told.
 - At the end of a stage: the verifier checks the public diff against decision 0001, then one pull request per repository that changed. Title `B02 · G1 · Brief` (system work: `SYS · <what>`); body with what changed, the verifier report and the decision Juani must take.
 - Juani approves by merging. Comments are read with `gh` and fixed on the same branch.
