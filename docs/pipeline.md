@@ -11,11 +11,11 @@ The `project-manager` skill runs every session: it reports status, drives each s
 | Stage | Gate | Skill | Checklists for the verifier | Status |
 | --- | --- | --- | --- | --- |
 | Brief | G1 | `stage-development` | `check-canon` | Ready |
-| Manuscript | G2 | `stage-editorial` | `check-canon`, `check-literary`; then agent `literary-reviewer` | Build before the manuscript work starts |
+| Manuscript | G2 | `stage-editorial` | `check-canon`, `check-literary`; then agent `literary-reviewer` | Ready (built 2026-12-05, first use on B02) |
 | Art calibration | G3a | `stage-art` | `check-canon`, `check-visual` | Build before G3a; needs the image scripts |
-| Illustrations | G3b | `stage-art` | `check-canon`, `check-visual` | Same as G3a |
+| Illustrations | G3b | `stage-art` | `check-canon`, `check-visual`; then agent `literary-reviewer` (text with the chosen images) | Same as G3a |
 | Layout | Part of G4 | none | Preflight script | Generalize the B01 build script |
-| Release | G4 | `stage-release` | `check-canon`, `kdp-metadata` | Build before G4 |
+| Release | G4 | `stage-release` | `check-canon`, `kdp-metadata`; then agent `literary-reviewer` (the layout in page order) | Build before G4 |
 
 ## Specialists and support
 
@@ -24,7 +24,7 @@ From the ChatGPT handover (`content/handover/handover.md`, build order approved 
 | Tool | Type | Used for | Status |
 | --- | --- | --- | --- |
 | `child-development-specialist` | Skill | Research conversations; the development matrix | Ready |
-| `literary-reviewer` | Agent | Independent literary review at G2 and G4 | Build with `stage-editorial` |
+| `literary-reviewer` | Agent | Independent literary review at G2, G3b and G4 | Ready (built 2026-12-05; rebuilt the same day from Juani's fuller role text) |
 | `marketing` | Skill | B01 launch and later campaigns | Build when Juani starts the B01 launch |
 | `worldbuilding`, `brand-studio`, `finance` | Skills | After the pilot | Not started |
 | `scripts/validate_specs.py` | Script | Book specs against the schema, canon YAML parses; run at every stage close | Ready |
@@ -33,9 +33,10 @@ From the ChatGPT handover (`content/handover/handover.md`, build order approved 
 
 1. Build it right before its stage starts, not earlier. Using it on a real book shows what is missing.
 2. Follow the format of `stage-development` (skill) and `check-canon` (checklist).
-3. Keep skills generic. They point to `content/canon/` and never copy creative details (decision 0001).
-4. Build without stopping; the `verifier` checks it against decision 0001; Juani reviews in a batch at the next gate and commits (decision 0003).
-5. After each gate, update the skill with what Juani approved or rejected, and log it in `content/logs/lessons.md`. This is how the system learns.
+3. Keep skills generic. They point to `content/canon/` and never copy creative details (decision 0001). This includes the character rules (anatomy, gestures): point to the file that holds them, never restate them.
+4. A new agent type loads only in a new Claude Code session. Until then, run a general-purpose agent told to follow the agent file exactly, read-only, and say so in the report header.
+5. Build without stopping; the `verifier` checks it against decision 0001; Juani reviews in a batch at the next gate and commits (decision 0003).
+6. After each gate, update the skill with what Juani approved or rejected, and log it in `content/logs/lessons.md`. This is how the system learns.
 
 ## Pending items
 

@@ -53,7 +53,7 @@ Each book moves through four stages. A stage ends with the verifier's report and
 | Stage | Skill | Gate | I decide | Skill status |
 | --- | --- | --- | --- | --- |
 | Brief | `stage-development` | G1 | The child development focus and the book's five core experiences | ✅ Ready |
-| Manuscript | `stage-editorial` | G2 | Text and book structure | 🔜 Next |
+| Manuscript | `stage-editorial` | G2 | Text and book structure | ✅ Ready |
 | Art | `stage-art` | G3a · G3b | Reference sheets and calibration scenes, then every final illustration | Planned |
 | Release | `stage-release` | G4 | Layout, listing and whether to publish | Planned |
 
@@ -61,8 +61,9 @@ Each book moves through four stages. A stage ends with the verifier's report and
 
 1. The `verifier` agent reviews the work with a clean context, against written checklists only.
 2. The stage agent fixes what it found, or lists what it could not fix.
-3. The verifier summary and the open questions go to the book's `gates.md`.
-4. A pull request opens. Merging it is the gate decision.
+3. At G2, G3b and G4, the `literary-reviewer` agent reads the book as a senior editor would, for the reader: arc, voice, read-aloud, text and image, series continuity.
+4. The summaries and the open questions go to the book's `gates.md`.
+5. A pull request opens. Merging it is the gate decision.
 
 ---
 
@@ -74,9 +75,12 @@ Each book moves through four stages. A stage ends with the verifier's report and
 | `child-development-specialist` | Skill | Research partner on child development and family life; builds the development matrix book by book |
 | `stage-development` | Skill | Writes the brief and takes it to G1 |
 | `check-canon` | Checklist | Checks any piece of book work against the series canon |
+| `stage-editorial` | Skill | Writes the storyboard and the book text from the approved brief and takes it to G2 |
+| `check-literary` | Checklist | Checks a manuscript against the written editorial and format rules |
 | `verifier` | Agent | Independent reviewer; reports problems and never edits a file |
+| `literary-reviewer` | Agent | Independent editor at G2, G3b and G4; reviews in seven passes, scene by scene, and never edits a file |
 
-Planned, built with their stages: `stage-editorial`, `stage-art`, `stage-release`, a `literary-reviewer` agent and the `check-literary`, `check-visual` and `kdp-metadata` checklists.
+Planned, built with their stages: `stage-art`, `stage-release` and the `check-visual` and `kdp-metadata` checklists.
 
 Tools are built just before the stage that needs them, so a real book shows what is missing. The build order and status live in [`docs/pipeline.md`](docs/pipeline.md).
 
@@ -102,7 +106,7 @@ Tools are built just before the stage that needs them, so a real book shows what
 growing-with-nuno/
 ├── CLAUDE.md                  operating instructions for the agents
 ├── .claude/
-│   ├── agents/verifier.md     independent reviewer
+│   ├── agents/                verifier and literary reviewer
 │   ├── skills/                project manager, stage skills, checklists
 │   └── settings.json          hooks and permissions
 ├── docs/

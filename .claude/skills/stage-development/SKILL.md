@@ -55,4 +55,4 @@ A brief Juani can approve at G1: the five core experiences of the book, the stor
 4. Write the verifier summary and the open questions in the G1 section of `gates.md`.
 5. Open the pull requests as the `project-manager` skill describes (decision 0004). The PR body asks Juani for the G1 decision.
 6. Juani approves by merging. If he comments, fix on the same branch.
-7. After the merge, on the next stage's branch (`bNN/g2-manuscript`): set `gates.G1` to the merge date and `stage` to `manuscript` in `book_spec.json`, and write his decision in `gates.md`.
+7. After the merge, on the next stage's branch (`bNN/g2-manuscript`): set `gates.G1` to the merge date and `stage` to `manuscript` in `book_spec.json`. The project manager writes his decision in `gates.md`.
