@@ -34,6 +34,7 @@ Riesgos: <blockers or doubts; "ninguno" if none>
 - At the end of a block of work: commit and push the branch in each repository that changed. Tell Juani what changed and what to look at (files and the one or two points that need his eye).
 - At the end of a stage: run the `verifier` on the public diff against decision 0001, then open one pull request per repository with `gh pr create`. Title `B02 · G1 · Brief` (system work: `SYS · <what>`); body with what changed, the verifier report and the decision Juani must take. Send him the links.
 - After he comments: read them with `gh pr view --comments`, fix on the same branch, push, and tell him. Never merge.
+- After he merges: confirm with `gh pr view <n> --json state` in each repository. Update `main` without leaving the branch (`git fetch -p origin main:main`), then `git switch main`. Never switch to a `main` that is behind: the hooks in `scripts/hooks/` would vanish from disk and every command would fail.
 - If the git guard stops a commit because the branch reached 20 commits or 48 hours without a pull request, stop and tell Juani.
 
 ## Learning loop
