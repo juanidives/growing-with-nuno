@@ -31,6 +31,7 @@ Riesgos: <blockers or doubts; "ninguno" if none>
 - Keep `docs/pipeline.md` current: update the status column and close pending items when they are done.
 - Image budget: add up `cost_usd` in `content/logs/image-costs.csv` and compare it with the pilot budget in the book's `gates.md`. Warn Juani at 80%.
 - Git (decision 0004). At the start of a stage, create its branch (`bNN/gX-stage`) in `content/` and, if system files will change, in the root. System work outside a stage uses `sys/<slug>`.
+- Before every commit, run `git add` alone and check `git status -s`: an ignored file makes `git add` fail and nothing gets committed. After pushing, check that `git log origin/<branch> -1` shows the new commit.
 - At the end of a block of work: commit and push the branch in each repository that changed. Tell Juani what changed and what to look at (files and the one or two points that need his eye).
 - At the end of a stage: run the `verifier` on the public diff against decision 0001, then open one pull request per repository with `gh pr create`. Title `B02 · G1 · Brief` (system work: `SYS · <what>`); body with what changed, the verifier report and the decision Juani must take. Send him the links.
 - After he comments: read them with `gh pr view --comments`, fix on the same branch, push, and tell him. Never merge.
