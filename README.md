@@ -10,3 +10,12 @@ Production system for the *Growing with Nuno* coloring book series (12 books, Am
 | Secrets | `.env` |
 
 Rules: `docs/conventions.md` · Decision records: `docs/decisions/`
+
+## Setup
+
+```
+uv venv
+uv pip install -r requirements.txt
+```
+
+Scripts run with `.venv/Scripts/python`. Hooks in `scripts/hooks/` use only the standard library and run with the system Python. A new package enters `requirements.txt`, pinned, only with the script that uses it.
