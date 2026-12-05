@@ -27,3 +27,13 @@ GitHub already protects the public repository: the ruleset `protect-main` on the
 - The `project-manager` skill commits and pushes the branch at the end of each block, and opens the pull requests at the end of each stage.
 - `.claude/settings.json` allows git and the read and create commands of `gh`, and denies the forbidden commands.
 - In the private repository, the hook is the only guard. If it is disabled, nothing stops a push to `main` there.
+
+## Amendment (2026-12-05): grouping by approval effort
+
+Context: the private G2 pull request of B02 mixed the G1 record, the canon updates and the handover with the manuscript. The quick items waited for the manuscript, which needs a careful read. Juani asked for a split by approval effort, with judgment and not by count. This replaces "one pull request per repository" in point 4.
+
+1. Pull requests are grouped by how much reading Juani needs to approve them, not by stage alone.
+2. Quick approvals go together in one pull request: gate records, canon updates already decided at a gate, docs, skills, handover and logs. It opens as soon as it is ready, before the creative work.
+3. Creative work Juani must read (manuscript, prompts, illustrations, listing) goes in its own pull request.
+4. A commit holds one kind of change: never a gate record, canon, creative text and logs in the same commit.
+5. There is no fixed number of pull requests: the rule is judgment. Split only where the approval effort differs, and never open one pull request per commit.
