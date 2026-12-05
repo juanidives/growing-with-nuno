@@ -61,7 +61,7 @@ Each book moves through four stages. A stage ends with the verifier's report and
 
 1. The `verifier` agent reviews the work with a clean context, against written checklists only.
 2. The stage agent fixes what it found, or lists what it could not fix.
-3. At G2 and G4, the `literary-reviewer` agent reads the book as an editor would: arc, voice, read-aloud.
+3. At G2, G3b and G4, the `literary-reviewer` agent reads the book as a senior editor would, for the reader: arc, voice, read-aloud, text and image, series continuity.
 4. The summaries and the open questions go to the book's `gates.md`.
 5. A pull request opens. Merging it is the gate decision.
 
@@ -78,7 +78,7 @@ Each book moves through four stages. A stage ends with the verifier's report and
 | `stage-editorial` | Skill | Writes the storyboard and the book text from the approved brief and takes it to G2 |
 | `check-literary` | Checklist | Checks a manuscript against the written editorial and format rules |
 | `verifier` | Agent | Independent reviewer; reports problems and never edits a file |
-| `literary-reviewer` | Agent | Independent editor at G2 and G4; judges arc, voice and read-aloud, and never edits a file |
+| `literary-reviewer` | Agent | Independent editor at G2, G3b and G4; reviews in seven passes, scene by scene, and never edits a file |
 
 Planned, built with their stages: `stage-art`, `stage-release` and the `check-visual` and `kdp-metadata` checklists.
 

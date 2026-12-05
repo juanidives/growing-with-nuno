@@ -13,9 +13,9 @@ The `project-manager` skill runs every session: it reports status, drives each s
 | Brief | G1 | `stage-development` | `check-canon` | Ready |
 | Manuscript | G2 | `stage-editorial` | `check-canon`, `check-literary`; then agent `literary-reviewer` | Ready (built 2026-12-05, first use on B02) |
 | Art calibration | G3a | `stage-art` | `check-canon`, `check-visual` | Build before G3a; needs the image scripts |
-| Illustrations | G3b | `stage-art` | `check-canon`, `check-visual` | Same as G3a |
+| Illustrations | G3b | `stage-art` | `check-canon`, `check-visual`; then agent `literary-reviewer` (text with the chosen images) | Same as G3a |
 | Layout | Part of G4 | none | Preflight script | Generalize the B01 build script |
-| Release | G4 | `stage-release` | `check-canon`, `kdp-metadata` | Build before G4 |
+| Release | G4 | `stage-release` | `check-canon`, `kdp-metadata`; then agent `literary-reviewer` (the layout in page order) | Build before G4 |
 
 ## Specialists and support
 
@@ -24,7 +24,7 @@ From the ChatGPT handover (`content/handover/handover.md`, build order approved 
 | Tool | Type | Used for | Status |
 | --- | --- | --- | --- |
 | `child-development-specialist` | Skill | Research conversations; the development matrix | Ready |
-| `literary-reviewer` | Agent | Independent literary review at G2 and G4 | Ready (built 2026-12-05) |
+| `literary-reviewer` | Agent | Independent literary review at G2, G3b and G4 | Ready (built 2026-12-05; rebuilt the same day from Juani's fuller role text) |
 | `marketing` | Skill | B01 launch and later campaigns | Build when Juani starts the B01 launch |
 | `worldbuilding`, `brand-studio`, `finance` | Skills | After the pilot | Not started |
 | `scripts/validate_specs.py` | Script | Book specs against the schema, canon YAML parses; run at every stage close | Ready |
