@@ -5,7 +5,7 @@ Rules for every person and agent in this project. To change a rule, write a deci
 ## Principles
 
 1. Each piece of data has one home. No copies "just in case".
-2. The file type decides the home: text in Git, images and PDFs in Google Drive, secrets in `.env`. One exception: web copies of covers for the README live in `docs/assets/` (decision 0005).
+2. The file type decides the home: text in Git, images and PDFs in Google Drive, secrets in `.env`. One exception: web copies of covers and diagrams for the README live in `docs/assets/` (decision 0005).
 3. Anything an agent must read is a real file (md, json, yaml, csv, png). Never a Google Doc or Google Sheet.
 4. Raw output is never edited. A version is history, not a copy.
 5. Same book, same path in both homes.
@@ -43,7 +43,7 @@ growing-with-nuno/            public: the system
 │   ├─ conventions.md
 │   ├─ pipeline.md
 │   ├─ decisions/
-│   └─ assets/            README cover images only (decision 0005)
+│   └─ assets/            README covers and diagrams only (decision 0005)
 ├─ templates/            book_spec (+ schema), illustrations.csv, listing.yaml, gates.md
 ├─ scripts/              run with .venv/Scripts/python
 │   ├─ validate_specs.py  book specs against the schema, canon YAML parses
