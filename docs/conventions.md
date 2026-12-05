@@ -34,6 +34,7 @@ Rules for every person and agent in this project. To change a rule, write a deci
 growing-with-nuno/            public: the system
 ├─ CLAUDE.md
 ├─ README.md
+├─ requirements.txt      pinned packages for scripts/, installed in .venv/ (ignored)
 ├─ .claude/
 │   ├─ settings.json
 │   ├─ agents/verifier.md
@@ -43,8 +44,9 @@ growing-with-nuno/            public: the system
 │   ├─ pipeline.md
 │   └─ decisions/
 ├─ templates/            book_spec (+ schema), illustrations.csv, listing.yaml, gates.md
-├─ scripts/
-│   └─ hooks/            Claude Code hooks
+├─ scripts/              run with .venv/Scripts/python
+│   ├─ validate_specs.py  book specs against the schema, canon YAML parses
+│   └─ hooks/            Claude Code hooks, standard library only
 ├─ n8n/
 └─ content/               private repository, ignored by the public one
     ├─ canon/
