@@ -23,3 +23,6 @@ desktop.ini
 *.pdf
 *.zip
 *.mp4
+
+# README covers (docs/decisions/0005)
+!docs/assets/*.jpg
