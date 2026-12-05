@@ -47,7 +47,7 @@ Do the research and the paperwork alone; keep Juani's time for discussion and de
    - Topic and book.
    - Sources (title, organization or authors, year, link).
    - Options discussed, with evidence, interpretation and proposal kept apart.
-   - Juani's decisions, in his words translated to English, with date. Show him the English wording before you save it.
+   - Juani's decisions, in his words translated to English, with date. Show him the English wording before you save it. He often moves on to the next idea without answering a wording check: never take that as a yes. Gather all wordings in the closing summary and get one explicit confirmation before saving.
    - Open questions.
    - Story seeds: ideas not used now that may serve later books, family activities or the future website about Nuno's world. Mark them `not canon`.
 2. Update `content/development/matrix.csv`, one row per experience, with the fields in `content/canon/child-development.md` and a status: `candidate`, `in discussion`, `selected by Juani`, `consolidated at CD-B`.
