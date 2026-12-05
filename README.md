@@ -46,14 +46,19 @@ Illustrations are generated with AI from approved character reference sheets. A 
 
 Each book moves through four stages. A stage ends with the verifier's report and a gate that only I can close.
 
-```mermaid
-flowchart LR
-    A[Brief] -->|G1| B[Manuscript]
-    B -->|G2| C[Art calibration]
-    C -->|G3a| D[Illustrations]
-    D -->|G3b| E[Layout & release]
-    E -->|G4| F((Amazon KDP))
-```
+<p align="center">
+  <img src="https://img.shields.io/badge/1-Brief-1F4D2B?style=for-the-badge" alt="Brief"/>
+  <b>→ G1 →</b>
+  <img src="https://img.shields.io/badge/2-Manuscript-1F4D2B?style=for-the-badge" alt="Manuscript"/>
+  <b>→ G2 →</b>
+  <img src="https://img.shields.io/badge/3-Art_calibration-1F4D2B?style=for-the-badge" alt="Art calibration"/>
+  <b>→ G3a →</b>
+  <img src="https://img.shields.io/badge/4-Illustrations-1F4D2B?style=for-the-badge" alt="Illustrations"/>
+  <b>→ G3b →</b>
+  <img src="https://img.shields.io/badge/5-Layout_%26_release-1F4D2B?style=for-the-badge" alt="Layout and release"/>
+  <b>→ G4 →</b>
+  <img src="https://img.shields.io/badge/Amazon_KDP-E0A526?style=for-the-badge&logo=amazon&logoColor=white" alt="Amazon KDP"/>
+</p>
 
 | Stage | Skill | Gate | I decide | Skill status |
 | --- | --- | --- | --- | --- |
@@ -158,7 +163,7 @@ The `content/` repository is private. Without it, the system files, templates an
 
 ## 👤 Author
 
-**Juan Antonio Morales** — Data project manager and AI agent builder, São Paulo.
+**Juan Antonio Morales** — Data Project Manager and AI Agent Builder, São Paulo.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/juanantoniomorales/)
 [![GitHub](https://img.shields.io/badge/GitHub-juanidives-181717?style=flat-square&logo=github)](https://github.com/juanidives)
