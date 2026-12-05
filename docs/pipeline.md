@@ -27,6 +27,7 @@ From the ChatGPT handover (`content/handover/handover.md`, build order approved 
 | `literary-reviewer` | Agent | Independent literary review at G2 and G4 | Build with `stage-editorial` |
 | `marketing` | Skill | B01 launch and later campaigns | Build when Juani starts the B01 launch |
 | `worldbuilding`, `brand-studio`, `finance` | Skills | After the pilot | Not started |
+| `scripts/validate_specs.py` | Script | Book specs against the schema, canon YAML parses; run at every stage close | Ready |
 
 ## How to build a missing tool
 

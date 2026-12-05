@@ -14,6 +14,21 @@ ROOT = Path(__file__).resolve().parent.parent
 BOOKS = ROOT / "content" / "books"
 
 
+def check_spec(path, validator):
+    book = path.parent.name
+    try:
+        spec = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        return [f"invalid JSON: {e}"]
+    problems = [
+        f"{'/'.join(map(str, e.path)) or '(root)'}: {e.message}"
+        for e in sorted(validator.iter_errors(spec), key=lambda e: [str(p) for p in e.path])
+    ]
+    if isinstance(spec, dict) and spec.get("id") and book != f"{spec['id']}-{spec.get('slug', '')}":
+        problems.append(f"folder {book} does not match id and slug")
+    return problems
+
+
 def main(ids):
     schema = json.loads((ROOT / "templates" / "book_spec.schema.json").read_text(encoding="utf-8"))
     validator = Draft202012Validator(schema)
@@ -22,30 +37,27 @@ def main(ids):
     specs = sorted(BOOKS.glob("B*/book_spec.json"))
     if ids:
         specs = [p for p in specs if p.parent.name.split("-")[0] in ids]
+        found = {p.parent.name.split("-")[0] for p in specs}
+        for missing in sorted(set(ids) - found):
+            print(f"FAIL {missing}: no book_spec.json")
+            failures += 1
+
     for path in specs:
         book = path.parent.name
-        try:
-            spec = json.loads(path.read_text(encoding="utf-8"))
-        except json.JSONDecodeError as e:
-            print(f"FAIL {book}: invalid JSON: {e}")
-            failures += 1
-            continue
-        errors = sorted(validator.iter_errors(spec), key=lambda e: list(e.path))
-        if spec.get("id") and not book.startswith(spec["id"] + "-" + spec.get("slug", "")):
-            errors.append(f"folder {book} does not match id and slug")
-        for e in errors:
-            where = "/".join(map(str, e.path)) if hasattr(e, "path") else ""
-            print(f"FAIL {book}: {where or '(root)'}: {getattr(e, 'message', e)}")
-        failures += len(errors)
-        if not errors:
+        problems = check_spec(path, validator)
+        for p in problems:
+            print(f"FAIL {book}: {p}")
+        failures += len(problems)
+        if not problems:
             print(f"ok   {book}")
 
     for path in sorted((ROOT / "content" / "canon").rglob("*.yaml")):
+        name = path.relative_to(ROOT).as_posix()
         try:
             yaml.safe_load(path.read_text(encoding="utf-8"))
-            print(f"ok   {path.relative_to(ROOT).as_posix()}")
+            print(f"ok   {name}")
         except yaml.YAMLError as e:
-            print(f"FAIL {path.relative_to(ROOT).as_posix()}: {e}")
+            print(f"FAIL {name}: {e}")
             failures += 1
 
     print(f"failures: {failures}")
