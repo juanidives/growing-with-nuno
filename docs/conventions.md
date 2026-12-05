@@ -176,6 +176,7 @@ Book paths in this table are inside `content/books/Bnn-slug/`.
 | `child-development-specialist` skill | `content/development/` |
 | Project manager | System files (skills, agents, checklists, scripts, templates, docs) under decision 0003; a book's `gates.md` and `reviews/`; `content/gates.md`; `content/handover/`; `content/logs/` |
 | `verifier` agent | Nothing. Its summary goes to `gates.md` |
+| `literary-reviewer` agent | Nothing. The project manager saves its report to the book's `reviews/` and a summary to `gates.md` |
 | Juani | `content/canon/series.yaml` and every gate approval |
 
 `content/canon/` changes only after Juani approves the change at a gate. The commit message names the gate.
