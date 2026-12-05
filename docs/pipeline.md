@@ -50,4 +50,4 @@ From the ChatGPT handover (`content/handover/handover.md`, build order approved 
 - **KDP:** confirm the reading age against the canon before the B02 listing.
 - **Format:** ratify the proposed safety margin in `content/canon/format.md`.
 - **Drive:** delete candidates 30 days after a book goes live.
-- **Portfolio:** turn this repository's README into a case study after the B02 pilot, with the numbers Juani chooses to publish. The README explains the system only: no publication dates or history of the tools used before; a short note that the illustrations are AI-generated is enough. Add each new cover to `docs/assets/` (decision 0005).
+- **Portfolio:** turn this repository's README into a case study after the B02 pilot, with the numbers Juani chooses to publish. The README explains the system only: no publication dates or history of the tools used before; a short note that the illustrations are AI-generated is enough. Add each new cover to `docs/assets/` (decision 0005). Diagrams go there as designed SVG, not Mermaid: GitHub puts zoom controls over Mermaid diagrams.

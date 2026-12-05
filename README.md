@@ -47,17 +47,7 @@ Illustrations are generated with AI from approved character reference sheets. A 
 Each book moves through four stages. A stage ends with the verifier's report and a gate that only I can close.
 
 <p align="center">
-  <img src="https://img.shields.io/badge/1-Brief-1F4D2B?style=for-the-badge" alt="Brief"/>
-  <b>→ G1 →</b>
-  <img src="https://img.shields.io/badge/2-Manuscript-1F4D2B?style=for-the-badge" alt="Manuscript"/>
-  <b>→ G2 →</b>
-  <img src="https://img.shields.io/badge/3-Art_calibration-1F4D2B?style=for-the-badge" alt="Art calibration"/>
-  <b>→ G3a →</b>
-  <img src="https://img.shields.io/badge/4-Illustrations-1F4D2B?style=for-the-badge" alt="Illustrations"/>
-  <b>→ G3b →</b>
-  <img src="https://img.shields.io/badge/5-Layout_%26_release-1F4D2B?style=for-the-badge" alt="Layout and release"/>
-  <b>→ G4 →</b>
-  <img src="https://img.shields.io/badge/Amazon_KDP-E0A526?style=for-the-badge&logo=amazon&logoColor=white" alt="Amazon KDP"/>
+  <img src="docs/assets/growing-with-nuno-pipeline.svg" alt="Book pipeline: Brief, G1, Manuscript, G2, Art calibration, G3a, Illustrations, G3b, Layout and release, G4, Amazon KDP" width="100%"/>
 </p>
 
 | Stage | Skill | Gate | I decide | Skill status |
@@ -98,7 +88,7 @@ Tools are built just before the stage that needs them, so a real book shows what
 | --- | --- |
 | **Human in the loop** | Agents work on their own inside a stage and stop only for gates, spending, canon changes and anything that cannot be undone |
 | **Public system, private content** | This repository is public; canon, manuscripts, prompts and business data live in a private repository mounted as `content/` ([decision 0001](docs/decisions/0001-public-system-private-content.md)) |
-| **One home per piece of data** | Text in Git, images and PDFs in Google Drive, secrets in `.env`. No copies "just in case". The only exception: the cover above ([decision 0005](docs/decisions/0005-readme-cover-images.md)) |
+| **One home per piece of data** | Text in Git, images and PDFs in Google Drive, secrets in `.env`. No copies "just in case". The only exception: the images on this page ([decision 0005](docs/decisions/0005-readme-cover-images.md)) |
 | **Agents read real files** | Markdown, JSON, YAML, CSV and PNG only. Never a Google Doc or Sheet |
 | **Raw output is never edited** | Image candidates are kept as generated; a version is history, not a copy |
 | **The system learns in files** | After every session and gate, a retrospective in the lessons log, and the skill or rule it affects is updated ([decision 0003](docs/decisions/0003-autonomy-and-learning-loop.md)) |
@@ -119,7 +109,7 @@ growing-with-nuno/
 │   ├── conventions.md         the rules: homes, names, statuses, who writes where
 │   ├── pipeline.md            stages, gates and tool status
 │   ├── decisions/             decision records (nnnn-slug.md)
-│   └── assets/                cover images for this README
+│   └── assets/                covers and the pipeline diagram for this README
 ├── templates/                 book spec + JSON Schema, illustrations.csv, listing.yaml, gates.md
 ├── scripts/
 │   ├── validate_specs.py      book specs against the schema; canon YAML parses
