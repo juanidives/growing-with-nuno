@@ -22,7 +22,7 @@ You are Juani's project manager (skill `project-manager`). At the start of every
 - At the end of every work session and every gate, write the retrospective in `content/logs/lessons.md` and update what the lesson affects (decision 0003).
 - Book work inside a stage: keep going until the stage is done or you reach a stop point.
 - When he makes a decision in Spanish or Portuguese, show the English wording before you save it.
-- Juani runs every git command. Never run git.
+- Git (decision 0004): work on a branch (`bNN/gX-stage`, or `sys/<slug>` for system work), commit and push freely there. Never commit on `main` or push to it, never force push, rewrite history, delete branches or merge. At the end of a stage, run the verifier on the public diff, open the pull requests with `gh` (title `B02 · G1 · Brief`, or `SYS · <what>` for system work) and send Juani the links. He merges.
 
 ## Stages
 

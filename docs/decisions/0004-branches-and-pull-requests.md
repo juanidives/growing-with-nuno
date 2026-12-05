@@ -1,0 +1,29 @@
+# 0004 — Branches and pull requests
+
+## Status
+
+Accepted — 2026-12-04
+
+## Context
+
+Decision 0003 gave the project manager autonomy, but Juani still ran every git command. He wants the agents to commit and push on their own, without touching `main`, and to approve by merging a pull request.
+
+GitHub already protects the public repository: the ruleset `protect-main` on the default branch requires a pull request (0 approvals), blocks force pushes and restricts deletions, with no bypass. The private repository `growing-with-nuno-content` has no such protection (GitHub Free does not offer it for private repositories). There, the guard depends on the local rules.
+
+## Decision
+
+1. Each stage works on its own branch, named `bNN/gX-stage` (example: `b02/g1-brief`), in `content/` and also in the root when system files change. System work outside a stage uses `sys/<slug>`.
+2. On those branches the agents add, commit and push freely. Message format stays `<scope>: <what>`.
+3. Before a pull request in the public repository, the `verifier` checks the diff against decision 0001: nothing creative and no business data outside `content/`.
+4. When the stage closes, the project manager opens one pull request per repository that changed, with `gh`. Title: `B02 · G1 · Brief` (system work: `SYS · <what>`). Body: what changed, the verifier report, and the decision Juani must take. The links go to Juani in the chat.
+5. Juani approves by merging. If he leaves comments, the agent reads them with `gh` and fixes on the same branch.
+6. Forbidden: committing on `main` or pushing to it, force push, rewriting history (`rebase`, `reset --hard`, `commit --amend`, `filter-branch`, `filter-repo`), deleting branches or tags, merging, closing or approving pull requests, and showing the GitHub token (`gh auth token`, `gh auth status --show-token`). A `PreToolUse` hook (`scripts/hooks/git_guard.py`) blocks these in both repositories; deny rules in `.claude/settings.json` are a second layer.
+7. Limit: when a branch reaches 20 commits or 48 hours without a pull request, the agent stops and tells Juani. The hook enforces it at each commit.
+8. Later: a WhatsApp notice through n8n when a pull request opens or a branch reaches the limit (`docs/pipeline.md`).
+
+## Consequences
+
+- `CLAUDE.md` and `docs/conventions.md` drop "Juani runs every git command" and describe this flow.
+- The `project-manager` skill commits and pushes the branch at the end of each block, and opens the pull requests at the end of each stage.
+- `.claude/settings.json` allows git and the read and create commands of `gh`, and denies the forbidden commands.
+- In the private repository, the hook is the only guard. If it is disabled, nothing stops a push to `main` there.

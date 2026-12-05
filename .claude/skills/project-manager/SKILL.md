@@ -30,7 +30,11 @@ Riesgos: <blockers or doubts; "ninguno" if none>
 - When a stage needs a tool that does not exist yet (see the status column in `docs/pipeline.md`), build it first, following "How to build a missing tool". Run the `verifier` on it against decision 0001, then continue without waiting. List it for Juani's batch review at the next gate (decision 0003).
 - Keep `docs/pipeline.md` current: update the status column and close pending items when they are done.
 - Image budget: add up `cost_usd` in `content/logs/image-costs.csv` and compare it with the pilot budget in the book's `gates.md`. Warn Juani at 80%.
-- At the end of a block of work: list what changed, tell Juani what to look at (files and the one or two points that need his eye), and give him the exact git commands, for the root and for `content/`. He runs git.
+- Git (decision 0004). At the start of a stage, create its branch (`bNN/gX-stage`) in `content/` and, if system files will change, in the root. System work outside a stage uses `sys/<slug>`.
+- At the end of a block of work: commit and push the branch in each repository that changed. Tell Juani what changed and what to look at (files and the one or two points that need his eye).
+- At the end of a stage: run the `verifier` on the public diff against decision 0001, then open one pull request per repository with `gh pr create`. Title `B02 · G1 · Brief` (system work: `SYS · <what>`); body with what changed, the verifier report and the decision Juani must take. Send him the links.
+- After he comments: read them with `gh pr view --comments`, fix on the same branch, push, and tell him. Never merge.
+- If the git guard stops a commit because the branch reached 20 commits or 48 hours without a pull request, stop and tell Juani.
 
 ## Learning loop
 
