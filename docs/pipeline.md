@@ -33,9 +33,10 @@ From the ChatGPT handover (`content/handover/handover.md`, build order approved 
 
 1. Build it right before its stage starts, not earlier. Using it on a real book shows what is missing.
 2. Follow the format of `stage-development` (skill) and `check-canon` (checklist).
-3. Keep skills generic. They point to `content/canon/` and never copy creative details (decision 0001).
-4. Build without stopping; the `verifier` checks it against decision 0001; Juani reviews in a batch at the next gate and commits (decision 0003).
-5. After each gate, update the skill with what Juani approved or rejected, and log it in `content/logs/lessons.md`. This is how the system learns.
+3. Keep skills generic. They point to `content/canon/` and never copy creative details (decision 0001). This includes the character rules (anatomy, gestures): point to the file that holds them, never restate them.
+4. A new agent type loads only in a new Claude Code session. Until then, run a general-purpose agent told to follow the agent file exactly, read-only, and say so in the report header.
+5. Build without stopping; the `verifier` checks it against decision 0001; Juani reviews in a batch at the next gate and commits (decision 0003).
+6. After each gate, update the skill with what Juani approved or rejected, and log it in `content/logs/lessons.md`. This is how the system learns.
 
 ## Pending items
 
