@@ -46,19 +46,14 @@ Illustrations are generated with AI from approved character reference sheets. A 
 
 Each book moves through four stages. A stage ends with the verifier's report and a gate that only I can close.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/1-Brief-1F4D2B?style=for-the-badge" alt="Brief"/>
-  <b>→ G1 →</b>
-  <img src="https://img.shields.io/badge/2-Manuscript-1F4D2B?style=for-the-badge" alt="Manuscript"/>
-  <b>→ G2 →</b>
-  <img src="https://img.shields.io/badge/3-Art_calibration-1F4D2B?style=for-the-badge" alt="Art calibration"/>
-  <b>→ G3a →</b>
-  <img src="https://img.shields.io/badge/4-Illustrations-1F4D2B?style=for-the-badge" alt="Illustrations"/>
-  <b>→ G3b →</b>
-  <img src="https://img.shields.io/badge/5-Layout_%26_release-1F4D2B?style=for-the-badge" alt="Layout and release"/>
-  <b>→ G4 →</b>
-  <img src="https://img.shields.io/badge/Amazon_KDP-E0A526?style=for-the-badge&logo=amazon&logoColor=white" alt="Amazon KDP"/>
-</p>
+```mermaid
+flowchart TD
+    A[Brief] -->|G1| B[Manuscript]
+    B -->|G2| C[Art calibration]
+    C -->|G3a| D[Illustrations]
+    D -->|G3b| E[Layout & release]
+    E -->|G4| F((Amazon KDP))
+```
 
 | Stage | Skill | Gate | I decide | Skill status |
 | --- | --- | --- | --- | --- |
