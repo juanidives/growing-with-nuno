@@ -126,7 +126,7 @@
           {
             "type": "command",
             "command": "out=$(py -3 \"$CLAUDE_PROJECT_DIR/scripts/hooks/git_guard.py\") || exit 2; [ -n \"$out\" ] || exit 2; printf '%s' \"$out\"",
-            "timeout": 60
+            "timeout": 120
           }
         ]
       }

@@ -1,8 +1,9 @@
 """PreToolUse hook for Bash and PowerShell.
 
-Enforces the branch and pull request flow of decision 0004 in both repositories, keeps .env unread, and fails
-closed. It reads every git and gh call option by option (git accepts any unique prefix of a long option, so
-prefixes are checked too). The git-side hooks in .git/hooks (git_side_guard.py) are the second line.
+Enforces the branch and pull request flow of decision 0004 in both repositories, keeps .env unread, protects the
+guard, the settings and .git/, and fails closed. It reads every git and gh call option by option (git accepts any
+unique prefix of a long option, so prefixes are checked too). git and gh must be the first word of a command.
+The git-side hooks in .git/hooks (git_side_guard.py) are the second line.
 Every change here needs Juani's OK and a case in test_git_guard.py.
 """
 import json
@@ -17,13 +18,12 @@ CONTENT = os.path.join(ROOT, "content")
 MAX_COMMITS = 20
 MAX_HOURS = 48
 REPOS = {"juanidives/growing-with-nuno", "juanidives/growing-with-nuno-content"}
-BODY_DIR = "/temp/claude/"
 
 GIT_SUBCOMMANDS = {
     "status", "log", "diff", "show", "add", "commit", "push", "fetch", "pull", "switch", "checkout", "cherry-pick",
     "merge-tree", "merge-base", "branch", "rev-parse", "rev-list", "ls-files", "ls-tree", "check-ignore", "remote",
     "stash", "restore", "mv", "rm", "tag", "config", "grep", "blame", "shortlog", "describe", "reflog", "cat-file",
-    "help", "version", "init", "clone", "revert", "cherry", "name-rev", "for-each-ref", "show-ref", "symbolic-ref",
+    "help", "version", "init", "clone", "cherry", "name-rev", "for-each-ref", "show-ref", "symbolic-ref",
     "count-objects", "var", "diff-tree", "diff-index", "notes", "fsck", "ls-remote", "whatchanged", "range-diff",
 }
 GIT_DENIED_SUBCOMMANDS = {
@@ -32,11 +32,17 @@ GIT_DENIED_SUBCOMMANDS = {
     "worktree": "git worktree (a second checkout outside the guard)", "merge": "merging (Juani merges pull requests)",
     "am": "applying mailboxes", "apply": "applying patches outside git add", "gc": "garbage collection",
     "replace": "replacing objects", "submodule": "submodules", "archive": "archives",
+    "revert": "reverting commits (edit the files instead, or ask Juani)", "reset": "git reset (use git restore --staged)",
 }
-GIT_GLOBAL_OK = {"--no-pager", "-P", "--no-optional-locks"}
-GH_DENIED = {
-    "secret", "ssh-key", "gpg-key", "gist", "ruleset", "variable", "workflow", "extension", "alias", "codespace",
-    "release", "attestation", "cache", "run",
+GIT_GLOBAL_OK = {"--no-pager", "-P", "--no-optional-locks", "--version", "--help"}
+GIT_WRITES = {"commit", "push", "cherry-pick", "pull", "stash", "restore", "mv", "rm"}
+GH_ALLOWED = {"pr", "issue", "repo", "api", "auth", "search", "status", "browse", "help", "version", "label"}
+START_OK = {"main", "origin/main", "HEAD"}
+READ_ONLY = {
+    "ls", "cat", "head", "tail", "wc", "grep", "egrep", "fgrep", "which", "where", "where.exe", "type", "echo", "file",
+    "stat", "diff", "cmp", "sha256sum", "md5sum", "pwd", "cd", "test", "[", "[[", "true", "false", "basename", "dirname",
+    "get-content", "gc", "get-childitem", "gci", "dir", "select-string", "sls", "test-path", "get-item", "findstr",
+    "write-output", "write-host", "get-command", "measure-object", "select-object",
 }
 WRAPPER = re.compile(
     r"((^|[;&|(]\s*)(bash|sh|zsh|dash|pwsh|powershell|cmd)(\.exe)?\b[^;&|\n]*(\s-c\b|\s-s\b|\s/c\b|\s-Command\b|<<)"
@@ -46,10 +52,18 @@ WRAPPER = re.compile(
 ENV_FILE = re.compile(r"(?<![\w-])\.env(?!\w)(?!\.example\b)")
 MESSAGE_ARGS = re.compile(r"""(\s(?:-m|--message|-t|--title|-b|--body|--description|--label))(=|\s+)('[^']*'|"(?:\\.|[^"\\])*")""")
 INLINE_CODE = re.compile(r"(subprocess|os\.system|popen|child_process|execSync|spawn|Start-Process|system\s*\()", re.I)
+INLINE_RUN = re.compile(r"\b(py|python3?|node|perl|ruby|pwsh|powershell)(\.exe)?\b[^\n;&|]*(\s-c\b|\s-e\b|\s-\s|\s-$|<<|\s-Command\b)",
+                        re.I | re.M)
 GIT_STRING = re.compile(r"""['"](git|gh)(\.exe)?['"]""")
 EXPANSION = re.compile(r"\$[A-Za-z_{(]")
 MAIN_REF = re.compile(r"^(\+?)(\S*:)?(refs/heads/)?main$")
-PREFIXES = {"time", "nohup", "command", "exec", "sudo", "nice", "builtin"}
+SAFE_REDIRECT = re.compile(r"\d?>&\d|&>\s*/dev/null|\d?>>?\s*(/dev/null|\$null|nul)\b", re.I)
+PROTECTED = re.compile(r"(?<![\w-])\.git(?![\w-])|scripts/hooks|\.claude/settings|\.gitconfig|git/config\b", re.I)
+WRITE_WORDS = re.compile(r">|\btee\b|Out-File|Set-Content|Add-Content|Copy-Item|Move-Item|Remove-Item|New-Item|Rename-Item",
+                         re.I)
+ODD = re.compile(r"(?<![\w.\-/\\])(git|gh)(?![\w.\-/\\])", re.I)
+CD = re.compile(r"(?:^|[;&|(\n]\s*)(?:cd|pushd|chdir|Push-Location|Set-Location|sl)\s+(?:-(?:Literal)?Path\s+)?(\S+)",
+                re.I)
 
 
 def strip_heredocs(command):
@@ -81,7 +95,7 @@ def allow():
 
 def git(repo, *args):
     try:
-        out = subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True, timeout=8)
+        out = subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True, timeout=3)
         return out.stdout.strip() if out.returncode == 0 else ""
     except (OSError, subprocess.SubprocessError):
         return ""
@@ -90,10 +104,32 @@ def git(repo, *args):
 def has_pull_request(repo, branch):
     try:
         out = subprocess.run(["gh", "pr", "list", "--head", branch, "--state", "open", "--json", "number"],
-                             cwd=repo, capture_output=True, text=True, timeout=15)
+                             cwd=repo, capture_output=True, text=True, timeout=8)
         return out.returncode == 0 and out.stdout.strip() not in ("", "[]")
     except (OSError, subprocess.SubprocessError):
         return False
+
+
+def to_path(path, base):
+    path = path.replace("\\", "/")
+    drive = re.match(r"^/([A-Za-z])(/|$)", path)
+    if drive:
+        path = f"{drive.group(1)}:/{path[3:]}"
+    path = os.path.expanduser(path)
+    return os.path.normcase(os.path.abspath(os.path.join(base, path)))
+
+
+def inside(path):
+    root = os.path.normcase(ROOT)
+    return path == root or path.startswith(root + os.sep)
+
+
+def scratch_ok(path):
+    """Message and body files come only from the session scratchpad, never from the project."""
+    path = path.replace("\\", "/")
+    if ".." in path.split("/") or not re.match(r"^([A-Za-z]:/|/)", path) or "/temp/claude/" not in path.lower():
+        return False
+    return not inside(to_path(path, ROOT))
 
 
 def is_prefix(option, names, minimum=3):
@@ -117,38 +153,64 @@ def is_gh(token):
     return re.fullmatch(r"(.*[/\\])?gh(\.exe)?", token, re.I) is not None
 
 
+def branch_exists(name, repos):
+    if not re.fullmatch(r"[\w./-]+", name) or name.startswith("-"):
+        return False
+    return any(git(r, "rev-parse", "--verify", "--quiet", f"refs/heads/{name}")
+               or git(r, "rev-parse", "--verify", "--quiet", f"refs/remotes/origin/{name}") for r in repos)
+
+
+def touches_guard(rev):
+    names = git(ROOT, "diff-tree", "--no-commit-id", "--name-only", "-r", rev)
+    return any(n.startswith(("scripts/hooks/", ".claude/")) for n in names.splitlines())
+
+
+def values_after(args, names):
+    """Values of options that take one (-F x, --file x, --file=x)."""
+    out = []
+    for k, a in enumerate(args):
+        if a in names and k + 1 < len(args):
+            out.append(args[k + 1])
+        for n in names:
+            if n.startswith("--") and a.startswith(n + "="):
+                out.append(a.split("=", 1)[1])
+    return out
+
+
 def check_git(tokens, repos, cwd):
+    """Check one git call. Returns True when it writes."""
     i = 0
-    target = None
     while i < len(tokens) and tokens[i].startswith("-"):
         t = tokens[i]
         if t == "-C" and i + 1 < len(tokens):
             target = tokens[i + 1]
             if re.search(r"[$*?\[(]", target):
                 deny("git -C with a path the guard cannot resolve")
+            path = to_path(target, cwd)
+            if not inside(path):
+                deny("git outside this project")
+            repos.add(path)
             i += 2
             continue
         if t not in GIT_GLOBAL_OK:
             deny(f"git global option {t} (config, aliases or another repository path)")
         i += 1
     if i >= len(tokens):
-        return None
+        return False
     sub, args = tokens[i], tokens[i + 1:]
     if sub in GIT_DENIED_SUBCOMMANDS:
         deny(GIT_DENIED_SUBCOMMANDS[sub])
     if sub not in GIT_SUBCOMMANDS:
         deny(f"unknown git subcommand '{sub}' (aliases are not allowed)")
-    if target:
-        base = cwd or ROOT
-        repos.add(os.path.abspath(os.path.join(base, target)))
 
     longs = [a for a in args if a.startswith("--")]
     shorts = set().union(*[short_flags(a) for a in args if not a.startswith("--")] or [set()])
     positional = [a for a in args if not a.startswith("-")]
+    candidates = repos | {ROOT, CONTENT}
 
-    if any(is_prefix(a, ["output", "upload-pack", "receive-pack", "exec", "no-verify", "git-dir", "work-tree"], 2)
-           for a in longs):
-        deny(f"git {sub} with an option that writes files, runs programs or skips the git-side hooks")
+    if any(is_prefix(a, ["output", "upload-pack", "receive-pack", "exec", "no-verify", "git-dir", "work-tree",
+                         "no-index", "contents"], 2) for a in longs):
+        deny(f"git {sub} with an option that reads or writes files outside git, runs programs or skips the hooks")
 
     if sub == "push":
         if any(is_prefix(a, ["force", "force-with-lease", "force-if-includes", "mirror", "all", "tags", "delete",
@@ -163,8 +225,10 @@ def check_git(tokens, repos, cwd):
     elif sub == "commit":
         if any(is_prefix(a, ["amend", "all", "no-verify", "include", "only"], 2) for a in longs) or shorts & {"a", "n", "i", "o"}:
             deny("commit --amend, -a, -n or a commit of paths not staged with git add")
-        consumed, rest = set(), []
-        skip = False
+        for value in values_after(args, ("-F", "--file", "-t", "--template")):
+            if value != "-" and not scratch_ok(value):
+                deny("commit message files come only from the scratchpad")
+        rest, skip = [], False
         for a in args:
             if skip:
                 skip = False
@@ -173,30 +237,46 @@ def check_git(tokens, repos, cwd):
                      "--cleanup", "--trailer", "--fixup", "--squash"):
                 skip = True
                 continue
-            if a.startswith("-") or a == "MSG":
+            if a.startswith(("-", "<")) or a in ("MSG", "HEREDOC"):
                 continue
             rest.append(a)
         if rest:
             deny("commit with paths; run git add alone, then commit")
-    elif sub == "reset":
-        if any(is_prefix(a, ["hard", "merge", "keep"], 2) for a in longs):
-            deny("reset --hard")
     elif sub == "branch":
         if any(is_prefix(a, ["delete", "force", "copy"], 3) for a in longs) or shorts & {"d", "D", "f", "M", "C", "c"}:
             deny("deleting, copying or moving a branch by force")
         if (any(is_prefix(a, ["move"], 3) for a in longs) or "m" in shorts) and "main" in positional:
             deny("renaming main")
+        if len(positional) > 1 and not (any(is_prefix(a, ["move", "set-upstream-to"], 3) for a in longs) or "m" in shorts):
+            if positional[1] not in START_OK:
+                deny("a new branch starts only from main or origin/main")
     elif sub in ("checkout", "switch"):
-        if any(is_prefix(a, ["force", "force-create", "discard-changes", "orphan"], 3) for a in longs) or shorts & {"B", "C", "f"}:
-            deny("switching or resetting a branch by force")
-        if sub == "checkout" and "--" in args and any(re.search(r"scripts/hooks|\.claude", a) for a in args):
-            deny("restoring guard or settings files from another commit")
+        if any(is_prefix(a, ["force", "force-create", "discard-changes", "orphan", "detach", "patch"], 3) for a in longs) \
+                or shorts & {"B", "C", "f", "p"} or (sub == "switch" and "d" in shorts):
+            deny("switching by force, detached or to an orphan branch")
+        if "--" in args or "-" in args:
+            deny("checkout of files or of the previous branch; use the Edit tool or name the branch")
+        create = (sub == "switch" and ("c" in shorts or any(is_prefix(a, ["create"], 3) for a in longs))) \
+            or (sub == "checkout" and "b" in shorts)
+        if create:
+            if any(p not in START_OK for p in positional[1:]):
+                deny("a new branch starts only from main or origin/main")
+        elif positional and not branch_exists(positional[0], candidates):
+            deny(f"{sub} only to main or an existing branch (not a commit, tag or path)")
     elif sub == "restore":
-        if any(re.search(r"scripts/hooks|\.claude", a) for a in args):
-            deny("restoring guard or settings files")
+        if not ("--staged" in args or "S" in shorts) or "--worktree" in args or "W" in shorts \
+                or any(is_prefix(a, ["source", "worktree"], 2) for a in longs) or "s" in shorts:
+            deny("git restore only unstages (--staged); edit files with the Edit tool")
+    elif sub == "cherry-pick":
+        if any(".." in p for p in positional):
+            deny("cherry-pick of a range")
+        if any(touches_guard(p) for p in positional):
+            deny("cherry-pick of a commit that changes the guard or the settings")
     elif sub == "tag":
         if any(is_prefix(a, ["delete", "force"], 3) for a in longs) or shorts & {"d", "f"}:
             deny("deleting or moving a tag")
+        if positional or shorts & {"a", "s", "m", "F", "u"}:
+            return True
     elif sub == "remote":
         if positional and positional[0] not in ("show", "get-url"):
             deny("adding or changing a remote")
@@ -204,12 +284,26 @@ def check_git(tokens, repos, cwd):
         reads = {"--get", "--get-all", "--get-regexp", "--list", "-l", "--show-origin", "--show-scope", "--name-only"}
         if not (set(args) & reads or (positional and positional[0] in ("get", "list"))):
             deny("changing git config (it can run commands or redirect pushes)")
+        if any(is_prefix(a, ["file", "blob", "global", "system"], 3) for a in longs) or "f" in shorts:
+            deny("git config on a file outside this repository")
     elif sub == "diff":
-        if any(is_prefix(a, ["no-index"], 4) for a in longs):
-            deny("git diff --no-index (it reads files outside git)")
+        for p in positional:
+            if re.match(r"^([/~]|\.\.|[A-Za-z]:)", p) or ".." in p.replace("\\", "/").split("/") or re.search(r"[*?\[]", p):
+                deny("git diff with a path outside the repository or a wildcard (it reads files outside git)")
     elif sub == "add":
         if any(is_prefix(a, ["force"], 3) for a in longs) or "f" in shorts:
             deny("adding an ignored file by force")
+    elif sub == "reflog":
+        if positional and positional[0] in ("expire", "delete"):
+            deny("deleting reflog entries")
+    elif sub == "stash":
+        if positional and positional[0] in ("drop", "clear"):
+            deny("dropping stashed work")
+        if positional and positional[0] in ("list", "show"):
+            return False
+    elif sub == "notes":
+        if not positional or positional[0] not in ("show", "list"):
+            deny("writing git notes")
     elif sub in ("fetch", "pull", "ls-remote", "clone"):
         if sub == "ls-remote" and "u" in shorts:
             deny("ls-remote -u (runs a program)")
@@ -218,7 +312,28 @@ def check_git(tokens, repos, cwd):
         for a in positional[1:]:
             if ":" in a and MAIN_REF.match(a) and not (a == "main:main" and positional[0] == "origin"):
                 deny("fetch into main")
-    return sub
+    return sub in GIT_WRITES
+
+
+def gh_repo_names(tokens, sub):
+    names = []
+    for k, a in enumerate(tokens):
+        if a in ("-R", "--repo") and k + 1 < len(tokens):
+            names.append(tokens[k + 1])
+        elif a.startswith("--repo="):
+            names.append(a.split("=", 1)[1])
+        elif a.startswith("-R") and not a.startswith("--") and len(a) > 2:
+            names.append(a[2:].lstrip("="))
+        url = re.search(r"github\.com[/:]([\w.-]+/[\w.-]+)", a)
+        if url:
+            names.append(url.group(1))
+        elif sub == "repo" and re.fullmatch(r"[\w.-]+/[\w.-]+", a):
+            names.append(a)
+    out = []
+    for name in names:
+        name = re.sub(r"^(https?://)?(github\.com[/:])?", "", name)
+        out.append("/".join(name.split("/")[:2]).removesuffix(".git").lower())
+    return out
 
 
 def check_gh(tokens):
@@ -227,49 +342,77 @@ def check_gh(tokens):
     sub = tokens[0]
     rest = tokens[1:]
     action = rest[0] if rest else ""
-    for k, a in enumerate(tokens):
-        value = None
-        if a in ("-R", "--repo") and k + 1 < len(tokens):
-            value = tokens[k + 1]
-        elif a.startswith("--repo="):
-            value = a.split("=", 1)[1]
-        if value is not None and re.sub(r"^(https?://)?(github\.com/)?", "", value).removesuffix(".git") not in REPOS:
-            deny("gh on a repository outside this project")
-        if a in ("-F", "--body-file") and sub == "pr" and k + 1 < len(tokens):
-            if BODY_DIR not in tokens[k + 1].replace("\\", "/").lower():
-                deny("pull request body files come only from the scratchpad")
-        elif a.startswith("--body-file=") and BODY_DIR not in a.replace("\\", "/").lower():
-            deny("pull request body files come only from the scratchpad")
-    if sub in GH_DENIED:
-        deny(f"gh {sub} (secrets, keys, gists, rulesets, workflows, aliases, releases)")
-    if sub == "pr" and action in ("merge", "close", "ready"):
+    if sub.startswith("-"):
+        if sub not in ("--version", "--help"):
+            deny(f"gh global option {sub}")
+        return
+    if sub not in GH_ALLOWED:
+        deny(f"gh {sub} (only pr, issue, repo view and edit, api reads, auth status, search and labels)")
+    if any(name not in REPOS for name in gh_repo_names(rest, sub)):
+        deny("gh on a repository outside this project")
+    if sub in ("pr", "issue"):
+        for value in values_after(rest, ("-F", "--body-file")):
+            if not scratch_ok(value):
+                deny("pull request and issue body files come only from the scratchpad")
+    if sub == "pr" and action in ("merge", "close", "ready", "lock"):
         deny("merging or closing a pull request (Juani decides)")
     if sub == "pr" and action == "review" and any(a in ("--approve", "-a") for a in rest):
         deny("approving a pull request (Juani decides)")
-    if sub == "repo" and action in ("delete", "rename", "archive", "unarchive", "sync", "fork", "set-default"):
-        deny("deleting, renaming, archiving or syncing a repository")
+    if sub == "issue" and action in ("delete", "transfer", "lock"):
+        deny("deleting or moving an issue")
+    if sub == "repo" and action not in ("view", "list", "edit"):
+        deny("gh repo other than view, list and edit (no create, delete, rename, fork, sync)")
     if sub == "repo" and action == "edit" and any(
-            re.match(r"--(visibility|accept-visibility-change|default-branch|template|enable-|allow-)", a) for a in rest):
+            re.match(r"--(visibility|accept-visibility-change|default-branch|template|enable-|allow-|delete)", a) for a in rest):
         deny("changing repository visibility or settings that protect main")
-    if sub == "auth" and (action in ("token", "refresh", "login", "logout", "setup-git", "switch")
-                          or any(a in ("--show-token", "-t") for a in rest)):
+    if sub == "auth" and (action != "status" or any(a in ("--show-token", "-t") for a in rest)):
         deny("showing or changing the GitHub token")
-    if sub == "config" and action == "set":
-        deny("changing gh config")
+    if sub == "label" and action in ("delete", "clone"):
+        deny("deleting or copying labels")
     if sub == "api":
-        joined = " ".join(rest)
-        if re.search(r"(-X\s*|--method[=\s]+)(POST|PUT|PATCH|DELETE)\b", joined, re.I) or re.search(
-                r"(^|\s)(-f|-F|--field|--raw-field|--input|graphql)(\s|=|$)", joined):
-            deny("write call to the GitHub API")
+        for k, a in enumerate(rest):
+            method = None
+            if a in ("-X", "--method") and k + 1 < len(rest):
+                method = rest[k + 1]
+            elif a.startswith("--method="):
+                method = a.split("=", 1)[1]
+            elif a.startswith("-X") and len(a) > 2:
+                method = a[2:].lstrip("=")
+            if method is not None and method.upper() != "GET":
+                deny("write call to the GitHub API (gh api is read-only)")
+            if re.match(r"(-f|-F|--field|--raw-field|--input)", a) or a.lower() == "graphql" \
+                    or re.search(r"method-override", a, re.I):
+                deny("write call to the GitHub API (gh api is read-only)")
 
 
 def segments(command):
-    for part in re.split(r"&&|\|\||[;|&\n()]", command):
+    for part in re.split(r"&&|\|\||[;|&\n()]|(?<!\$)\{|\}", command):
         tokens = part.split()
         while tokens and re.fullmatch(r"\w+=\S*", tokens[0]):
             tokens = tokens[1:]
         if tokens:
             yield tokens
+
+
+def is_test_script(tokens):
+    if not re.fullmatch(r"(.*/)?(py|python3?)(\.exe)?", tokens[0], re.I):
+        return False
+    args = tokens[1:]
+    if args[:1] == ["-3"]:
+        args = args[1:]
+    return len(args) == 1 and re.fullmatch(r"(\./)?scripts/hooks/test_\w+\.py", args[0]) is not None
+
+
+def protected_ok(command):
+    """Commands that name the guard, the settings or .git/ may only read them, or run the guard tests."""
+    if WRITE_WORDS.search(command):
+        return False
+    for tokens in segments(command):
+        word = tokens[0].lower()
+        if word in READ_ONLY or is_git(word) or is_test_script(tokens):
+            continue
+        return False
+    return True
 
 
 def check(payload):
@@ -282,6 +425,16 @@ def check(payload):
         deny("the command mentions a .env file; agents never read or move it")
     if re.search(r"(^|[;|]|(?<!&)&)\s*&\s*[($'\"]|(^|[;|\n])\s*&\s*[($'\"]", strip_heredocs(raw)):
         deny("a call operator (&) on a built or quoted command; call the program by name")
+    clean = [SAFE_REDIRECT.sub(" ", v) for v in variants]
+    if INLINE_CODE.search(raw) and INLINE_RUN.search(raw):
+        deny("inline code that starts other programs; write a script file and run it")
+    unquoted = re.sub(r"'[^']*'|\"(?:\\.|[^\"\\])*\"", "Q", strip_heredocs(raw))
+    for tokens in segments(unquoted):
+        if re.search(r"[*?\[]", tokens[0]) and tokens[0] not in ("[", "[["):
+            deny("a command name with wildcards")
+    if any(PROTECTED.search(v) for v in clean) and not protected_ok(clean[1]):
+        deny("the command names the guard, the settings or .git/ and is not a plain read "
+             "(use the Edit tool; guard changes need Juani's OK)")
     mentions = any(re.search(r"(\b|[/\\])(git|gh)(\.exe)?\b", v, re.I) for v in variants + [raw])
     if not mentions:
         allow()
@@ -289,31 +442,43 @@ def check(payload):
         deny("git or gh inside a shell wrapper or call operator (bash -c, eval, source, xargs, &); run it directly")
     if INLINE_CODE.search(raw) and GIT_STRING.search(raw):
         deny("inline code that runs git or gh; run git directly")
-    if any(re.search(r"\bGIT_[A-Z_]+=|(^|[;&|]\s*)env\s", v) for v in variants):
-        deny("git environment variables or env prefixes")
+    if any(re.search(r"\b(GIT|GH)_[A-Z_]+=|(^|[;&|]\s*)env\s", v) for v in variants):
+        deny("git or gh environment variables or env prefixes")
+    if any(EXPANSION.search(v) for v in clean):
+        deny("shell variables or expansions in a command that runs git or gh")
 
-    repos = set()
     cwd = payload.get("cwd") or ROOT
+    here = to_path(cwd, ROOT)
+    repos = set()
+    moves = list(CD.finditer(clean[1]))
+    if not moves and not inside(here):
+        deny("git or gh outside this project; cd into the project first")
+    for m in moves:
+        target = m.group(1)
+        here = to_path(os.path.expanduser("~") if target in ("~", "-") else target, here)
+        if not inside(here):
+            deny("git or gh outside this project")
+        repos.add(here)
+    if inside(to_path(cwd, ROOT)):
+        repos.add(to_path(cwd, ROOT))
+
     writes = False
     on_main_ok = False
-    for v in variants:
+    for v in clean:
         for tokens in segments(v):
-            k = 0
-            while k < len(tokens) - 1 and tokens[k].lower() in PREFIXES:
-                k += 1
-            t = tokens[k]
-            if EXPANSION.match(t):
-                deny("a command word built from a variable next to git or gh")
-            if not (is_git(t) or is_gh(t)):
+            word = tokens[0]
+            if not (is_git(word) or is_gh(word)):
+                if ODD.search(word):
+                    deny("git or gh written in an unusual form")
+                if word.lower() not in READ_ONLY and any(is_git(t) or is_gh(t) or ODD.search(t) for t in tokens[1:]):
+                    deny("git or gh after another command or keyword (time, timeout, if, do, find -exec, cmd); "
+                         "run it as the first word")
                 continue
-            rest = tokens[k + 1:]
-            if EXPANSION.search(" ".join(rest)):
-                deny("shell variables or expansions inside a git or gh command")
-            if is_git(t):
-                sub = check_git(rest, repos, cwd)
-                if sub in ("commit", "push", "cherry-pick", "revert", "pull", "stash", "reset", "restore", "mv", "rm", "tag"):
+            rest = tokens[1:]
+            if is_git(word):
+                if check_git(rest, repos, cwd):
                     writes = True
-                    if sub == "pull" and "--ff-only" in rest:
+                    if rest[:1] == ["pull"] and "--ff-only" in rest:
                         on_main_ok = True
             else:
                 check_gh(rest)
@@ -322,9 +487,8 @@ def check(payload):
 
     if re.search(r"\b(checkout|switch)\b[^;&|\n]*\smain\b[^\n]*(commit|push|cherry-pick|pull)", variants[0]):
         deny("switching to main and writing in the same command; switch branches in its own call")
-    repos.add(os.path.abspath(cwd))
     if re.search(r"\b(cd|pushd|Push-Location|Set-Location|sl)\s+\S*content\b", variants[1], re.I):
-        repos.add(CONTENT)
+        repos.add(os.path.normcase(CONTENT))
     for repo in [r for r in repos if git(r, "rev-parse", "--git-dir")]:
         branch = git(repo, "rev-parse", "--abbrev-ref", "HEAD")
         if branch in ("main", "HEAD", ""):
