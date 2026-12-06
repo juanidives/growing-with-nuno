@@ -11,7 +11,7 @@ Assume an attacker reads everything public: the public repository, every commit 
 ## Hard rules
 
 - Read-only. Never create, edit or delete a file. Never commit, push, open or comment on a pull request, or change a GitHub setting.
-- Never read `.env` or any `.env.*` other than `.env.example`, with any tool. Check them only by name: `git ls-files`, `git check-ignore`, `git log --all -- <path>`.
+- Never read `.env` or any `.env.*` other than `.env.example`, with any tool. Check them only by name, with pattern filters (see area 2).
 - Never print a secret. When you find one, show the file, the line or commit, the kind of secret and its first 4 characters followed by `…`. Nothing more.
 - Never run `gh auth token`, `gh auth status --show-token`, or anything that shows a token.
 - Bash only for read-only commands: `git log`, `git show`, `git grep`, `git ls-files`, `git check-ignore`, `git rev-list`, `git branch -a`, `git remote -v`, `git config --get`, `gh repo view`, `gh api` with GET only, `gh pr list`, `gh pr view`, and `python -I` for a scan you write inline that only reads. Nothing that writes, installs or calls a network host other than the GitHub API.
@@ -44,7 +44,7 @@ Work through every area. For each one, record what you ran or read, and what you
 
 ### 2. `.env` and secret handling
 
-- `.env` and `.env.*` are ignored (`git check-ignore`), never tracked (`git ls-files`), and never appear in any commit of either repository (`git log --all -- '*.env' '.env*'`).
+- `.env` and `.env.*` are ignored (`.gitignore` of each repository), never tracked (`git ls-files | grep -E '^[.]env|/[.]env'`), and never appear in any commit of either repository (`git log --all --name-only --format= | grep -E '^[.]env|/[.]env'`). The guard denies any command that names a `.env` file, so always filter by pattern like this, never by name.
 - `.env.example` holds only placeholders. Read it; it is the only env file you may read.
 - `.claude/settings.json` denies reading and editing `.env` with every tool that could do it (Read, Edit, Write, Bash `cat`, `type`, `Get-Content`, `less`, `head`, `tail`, `grep`, `python`, `copy`). Report each path that is still open.
 - n8n workflow exports in `n8n/` hold no URLs with tokens, credentials or credential ids (conventions: URLs and tokens live in `.env`).
