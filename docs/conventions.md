@@ -82,6 +82,7 @@ growing-with-nuno/            public: the system
     └─ logs/
         ├─ lessons.md         retrospectives (decision 0003)
         ├─ image-costs.csv
+        ├─ security/          security audit reports, YYYY-MM-DD-security-audit.md
         └─ usage/
 ```
 
@@ -178,6 +179,7 @@ Book paths in this table are inside `content/books/Bnn-slug/`.
 | Project manager | System files (skills, agents, checklists, scripts, templates, docs) under decision 0003; a book's `gates.md` and `reviews/`; `content/gates.md`; `content/handover/`; `content/logs/` |
 | `verifier` agent | Nothing. Its summary goes to `gates.md` |
 | `literary-reviewer` agent | Nothing. The project manager saves its report to the book's `reviews/` and a summary to `gates.md` |
+| `security-auditor` agent | Nothing. The project manager saves its report to `content/logs/security/`, never in the public repository |
 | Juani | `content/canon/series.yaml` and every gate approval |
 
 `content/canon/` changes only after Juani approves the change at a gate. The commit message names the gate.

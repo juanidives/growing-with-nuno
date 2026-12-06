@@ -25,6 +25,7 @@ From the ChatGPT handover (`content/handover/handover.md`, build order approved 
 | --- | --- | --- | --- |
 | `child-development-specialist` | Skill | Research conversations; the development matrix | Ready |
 | `literary-reviewer` | Agent | Independent literary review at G2, G3b and G4 | Ready (built 2026-12-05; rebuilt the same day from Juani's fuller role text) |
+| `security-auditor` | Agent | Read-only security audit of both repositories, their history and GitHub settings. Runs monthly, before anything is made public, before each G4, and after a pull request that adds scripts, hooks, settings, dependencies or n8n workflows | Ready (built 2026-12-05) |
 | `marketing` | Skill | B01 launch and later campaigns | Build when Juani starts the B01 launch |
 | `worldbuilding`, `brand-studio`, `finance` | Skills | After the pilot | Not started |
 | `scripts/validate_specs.py` | Script | Book specs against the schema, canon YAML parses; run at every stage close | Ready |

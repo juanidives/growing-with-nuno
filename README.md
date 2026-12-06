@@ -79,6 +79,7 @@ Each book moves through four stages. A stage ends with the verifier's report and
 | `check-literary` | Checklist | Checks a manuscript against the written editorial and format rules |
 | `verifier` | Agent | Independent reviewer; reports problems and never edits a file |
 | `literary-reviewer` | Agent | Independent editor at G2, G3b and G4; reviews in seven passes, scene by scene, and never edits a file |
+| `security-auditor` | Agent | Independent, read-only audit of both repositories and their history: secrets, leaks of private data, scripts, hooks, permissions and GitHub settings |
 
 Planned, built with their stages: `stage-art`, `stage-release` and the `check-visual` and `kdp-metadata` checklists.
 
@@ -106,7 +107,7 @@ Tools are built just before the stage that needs them, so a real book shows what
 growing-with-nuno/
 ├── CLAUDE.md                  operating instructions for the agents
 ├── .claude/
-│   ├── agents/                verifier and literary reviewer
+│   ├── agents/                verifier, literary reviewer, security auditor
 │   ├── skills/                project manager, stage skills, checklists
 │   └── settings.json          hooks and permissions
 ├── docs/
