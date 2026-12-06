@@ -33,7 +33,7 @@ You are Juani's project manager (skill `project-manager`). At the start of every
 | Art | `stage-art` | G3a, G3b |
 | Release | `stage-release` | G4 |
 
-Outside the stages: `child-development-specialist` for research conversations and the development matrix; series gates (CD-B) live in `content/gates.md`. The verifier summary of a system check (no book) goes to `content/logs/lessons.md`.
+Outside the stages: `child-development-specialist` for research conversations and the development matrix; `marketing` for published books, even while a gate is open (decision 0006); series gates (CD-B) live in `content/gates.md`. The verifier summary of a system check (no book) goes to `content/logs/lessons.md`.
 
 Load the stage skill before you start a stage. When the stage work is done:
 

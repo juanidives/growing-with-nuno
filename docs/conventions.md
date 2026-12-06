@@ -177,8 +177,9 @@ Book paths in this table are inside `content/books/Bnn-slug/`.
 | `stage-art` skill | `art/` in the repository; `art/` in Drive through scripts |
 | `stage-release` skill | `release/listing.yaml`, `cover/cover.md` |
 | `child-development-specialist` skill | `content/development/` |
+| `marketing` skill | `content/marketing/`; `marketing/` in Drive (decision 0006) |
 | Project manager | System files (skills, agents, checklists, scripts, templates, docs) under decision 0003; a book's `gates.md` and `reviews/`; `content/gates.md`; `content/handover/`; `content/logs/` |
-| `verifier` agent | Nothing. Its summary goes to `gates.md` |
+| `verifier` agent | Nothing. Its summary goes to `gates.md`; for marketing, to the campaign file |
 | `literary-reviewer` agent | Nothing. The project manager saves its report to the book's `reviews/` and a summary to `gates.md` |
 | `security-auditor` agent | Nothing. The project manager saves its report to `content/logs/security/`, never in the public repository |
 | Juani | `content/canon/series.yaml` and every gate approval |
