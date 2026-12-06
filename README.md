@@ -117,6 +117,7 @@ growing-with-nuno/
 ├── templates/                 book spec + JSON Schema, illustrations.csv, listing.yaml, gates.md
 ├── scripts/
 │   ├── validate_specs.py      book specs against the schema; canon YAML parses
+│   ├── lint_markdown.py       Markdown format of the files changed on a branch
 │   └── hooks/                 git guard and retrospective check (standard library only)
 ├── n8n/                       exported workflows (none yet; next: gate and PR notices on WhatsApp)
 └── content/                   private repository, ignored here
@@ -134,6 +135,7 @@ Requires [uv](https://docs.astral.sh/uv/) and [Claude Code](https://claude.com/c
 uv venv
 uv pip install -r requirements.txt
 .venv/Scripts/python scripts/validate_specs.py
+.venv/Scripts/python scripts/lint_markdown.py
 ```
 
 Scripts run with `.venv/Scripts/python`. Hooks in `scripts/hooks/` use only the standard library and run with the system Python. A new package enters `requirements.txt`, pinned, only with the script that uses it.
