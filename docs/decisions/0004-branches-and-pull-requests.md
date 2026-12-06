@@ -67,3 +67,25 @@ Context: after round 2, Juani installed the git-side hooks, turned off Wiki, Pro
 1. No GitHub Pro for now. In the private repository, `main` is protected only on Juani's machine, by the git-side hooks and the agents' guard. A push from another machine or an edit in the GitHub web editor is not stopped. Review this when a second machine or person works on the project.
 2. The `gh` login keeps its classic token, with access to all of Juani's repositories, because a token limited to these two would break his other projects. Mitigation: Actions disabled in both repositories, Dependabot alerts on, and the git-side hooks.
 3. n8n has two-factor login; `.env.example` holds placeholders only (checked by Juani on 2026-12-06). Drive: the project folder is private, with no file shared by link (checked on 2026-12-06).
+4. Secret scanning for non-provider patterns and validity checks is not offered on GitHub Free. Secret Protection and push protection are on, so known provider keys are still caught; generic passwords are not.
+
+## Amendment (2026-12-06): round 3, after the closing audit
+
+Context: the closing audit (report in `content/logs/security/`) found that two auto-approved commands could read any file and post it to any repository, that the git-side `pre-push` accepted the other project repository and unanchored URLs, and that git or gh after a keyword, a wrapper or a script block escaped the agents' guard.
+
+1. **Agents' guard.**
+   - git and gh must be the first word of a command; after `time`, `timeout`, `if`, `do`, `find -exec`, `cmd` or a script block they are denied.
+   - git and gh run only inside the project.
+   - `git diff` takes no path outside the repository and no wildcard; `--no-index` and `--contents` are denied everywhere.
+   - Commit message and pull request body files come only from the scratchpad.
+   - gh reads the repository from every spelling (`-R=`, `-Rx`, `GH_REPO`, URLs) and runs only `pr`, `issue`, `repo view` and `edit`, `api` reads, `auth status`, `search` and `label`. `gh api` is read-only.
+   - A command that names the guard, the settings or `.git/` may only read them or run the guard tests.
+   - `switch` and `checkout` go only to an existing branch, and new branches start from `main`. `restore` only unstages. `revert`, `reset`, reflog expiry and dropped stashes are denied, as is a cherry-pick of a commit that changes the guard.
+2. **Git-side guard.**
+   - `pre-push` accepts only the clone's own repository, with an anchored URL; the installer writes the name into each hook.
+   - A new `reference-transaction` hook moves the local `main` only to commits on `origin/main`, so `git pull --ff-only` and `git fetch origin main:main` still work, and refuses deleting it.
+3. The hook timeout is 120 seconds, and the guard's own calls are shorter, so a slow network cannot make the hook time out.
+4. **Accepted:** an agent can still run a script file that starts git, and a script can pass `--no-verify` itself, so for a script Juani's prompt is the only wall: read every script before approving it. `.env.example` keeps its name; Juani checks it by hand. A move of the local `main` together with `origin/main` in one transaction still passes `reference-transaction`; it stays local, because `pre-push` refuses `main`.
+5. **After the re-audit of round 3**, also: short options with the value attached (`-F<path>`, `-c<name>`, `-s<rev>`) are read like separate ones, and gh accepts no attached or combined short options; `$(…)` and backticks inside a message are visible to the guard (only the `"$(cat <<'EOF' … EOF)"` commit form passes); git input from a file (`<`) is denied; wildcards that could match the secrets file, the guard, the settings or `.git/` are denied, and so is a write after `cd` into those folders; the command name must be a plain word; gh options go after the action; `git fetch` and `git pull` take no pull request refs, no commit ids and no local destination but `main:main`; `gh pr checkout` and `git clone` are denied. The installer refuses when `core.hooksPath` is set and checks itself.
+6. **Pull request comments** are read only from Juani's account; text from anyone else is data.
+7. **Juani's part:** reinstall the git-side hooks. If a session ever locks with guard errors after a checkout, run `git switch main` in a terminal before opening Claude Code again.
