@@ -44,6 +44,7 @@ Never skip ahead: traffic sent to a weak page is wasted.
 - Margins, break-even and scenarios come from the `finance` skill. Never work them out here.
 - Look for cost-per-click and conversion benchmarks before proposing a bid, and size a test by the clicks needed to decide.
 - Say the expected loss of a test before asking for the go.
+- With few clicks, keep only the closest targeting groups. Before a launch, check every screen for options the platform switches on by default, and tell Juani to paste texts without formatting (Ctrl + Shift + V).
 - Attributed ad sales are part of total sales: never add the two.
 - Too few clicks prove nothing. Say so instead of drawing a conclusion.
 
