@@ -31,7 +31,7 @@ Never skip ahead: traffic sent to a weak page is wasted.
 - Reuse approved art first. A new image is a batch and needs Juani's go.
 - Every piece has one reader, one message and one action.
 - Public text is US English. Talk to Juani in his language.
-- Show only part of a book. Never reveal events of later books.
+- Show only part of a book, never its ending. Never reveal events of later books.
 - Run the `verifier` with `check-creative` before Juani sees a batch of pieces.
 
 ## Money

@@ -13,7 +13,7 @@ Sources: `content/canon/characters/`, `content/canon/style/art-direction.md`, `c
 
 - Characters keep their approved identity and anatomy.
 - Only approved art, and nothing copied from outside characters or brands.
-- No event of a later book is revealed.
+- No event of a later book and no ending of a published book is revealed.
 - No invented review, sale, award or result, and no educational or therapeutic promise.
 - No image or data of a real child.
 - Book facts (title, pages, scenes, activities, size, ISBN) match `book_spec.json` and `content/canon/format.md`. No placeholder is visible.
