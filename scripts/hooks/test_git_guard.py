@@ -1,4 +1,7 @@
-"""Cases for git_guard.py. Run after every change to the guard: py -3 scripts/hooks/test_git_guard.py (exit 1 on a failure)."""
+"""Cases for git_guard.py. Run after every change to the guard: py -3 scripts/hooks/test_git_guard.py (exit 1 on a failure).
+
+Every bypass found by an audit becomes a DENY case; every false positive becomes an ALLOW case.
+"""
 import json
 import os
 import subprocess
@@ -7,8 +10,10 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 GUARD = os.path.join(HERE, "git_guard.py")
 CWD = os.path.dirname(os.path.dirname(HERE))
+BODY = "C:/Users/someone/AppData/Local/Temp/claude/s/123/scratchpad/pr.md"
 
 DENY = [
+    # first audit
     'git push origin "HEAD:main"',
     'git push "--force" origin b02/x',
     'gh pr "merge" 11 --merge',
@@ -46,46 +51,149 @@ DENY = [
     "git push origin --delete old",
     "git rebase main",
     "echo x | xargs git push",
+    # re-audit N1
+    "git diff --output=scripts/hooks/git_guard.py",
+    "git log -1 --output=.claude/settings.json",
+    "git fetch --upload-pack=calc .",
+    "git ls-remote --upload-pack=calc .",
+    "git diff --out=x",
+    # re-audit N2
+    "g\\it push --force origin main",
+    "gi''t push --force origin main",
+    "G=git; $G push --force origin main",
+    "H=gh; $H pr merge 11",
+    "$g='git'; & $g push --force origin main",
+    "& ('gi'+'t') push --force origin main",
+    "& 'C:\\Program Files\\Git\\cmd\\git.exe' push --force origin main",
+    "cat <<EOF && git push --force origin main\nx\nEOF",
+    "git commit -F - <<EOF && git push origin HEAD:main\nmsg\nEOF",
+    "git push -u origin --al",
+    "git push -u origin --del sys/old",
+    "git push -u origin --mirr",
+    'git commit -m "x" --amen',
+    "git reset --har HEAD~3",
+    "git branch --del sys/old",
+    "git add --forc x",
+    "git add -Af .",
+    "git fetch . HEAD:main",
+    "git push origin HEAD:m${X}ain",
+    "git push origin HEAD:$'m'ain",
+    "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=alias.p GIT_CONFIG_VALUE_0=push git p origin --force x",
+    "git config branch.sys/x.pushRemote https://github.com/someone/x.git",
+    "git config --file content/.git/config branch.main.pushRemote x",
+    "python -c \"import subprocess as s; s.run(['git','push','--force','origin','main'])\"",
+    "py -3 - <<'X'\nimport subprocess\nsubprocess.run(['git','push','--force','origin','main'])\nX",
+    "git p origin main",
+    # re-audit N3
+    f"gh pr comment 3 --repo someone/repo --body-file {BODY}",
+    "gh pr edit 12 --body-file content/canon/brand.md",
+    "gh pr create --title x --body-file content/gates.md",
+    # re-audit N4
+    "D=content; git -C $D commit -m x",
+    "git -C c* commit -m x",
+    "GIT_DIR=content/.git GIT_WORK_TREE=content git commit -m x",
+    "git worktree add ../wt main",
+    "env GIT_DIR=x git status",
+    # re-audit N7, N9 and more
+    "git config push.default current",
+    "git config filter.x.clean evil",
+    "git commit -am x",
+    "git commit -a -m x",
+    "git commit -m x scripts/hooks/git_guard.py",
+    "git commit -n -m x",
+    "git commit --no-verify -m x",
+    "git push --no-verify -u origin sys/x",
+    "git switch -f sys/x",
+    "git switch --discard-changes sys/x",
+    "git checkout HEAD~3 -- scripts/hooks/git_guard.py",
+    "git restore --source HEAD~3 .claude/settings.json",
+    "gh repo edit --default-branch sys/x",
+    "gh api -X put repos/x/y/pulls/1/merge",
+    "gh alias set p 'pr merge'",
+    "git merge origin/main",
+    "gh pr ready 3",
 ]
 ALLOW = [
     "git status -s",
     "git log --oneline -3",
     'git commit -q -m "docs: push to main is blocked; gh pr merge is for Juani"',
-    "git commit -q -m \"$(cat <<'EOF'\nlogs: notes about .env and git push --force\nEOF\n)\"",
+    "git commit -q -m \"$(cat <<'EOF'\nlogs: notes about the guard and git push --force\nEOF\n)\"",
     "git add .env.example docs/conventions.md",
     "git push -q -u origin sys/security-hardening",
-    'gh pr create --base main --title "SYS · Security hardening" --body-file "C:/x/pr.md"',
+    "git push -q",
+    f'gh pr create --base main --title "SYS · Security hardening" --body-file "{BODY}"',
     "gh pr view 11 --json state",
-    "gh pr edit 11 --title \"SYS · Something\" --body-file C:/x/pr.md",
+    f'gh pr edit 11 --title "SYS · Something" --body-file {BODY}',
     "git fetch -q -p origin main:main",
+    "git fetch -q origin",
     "git switch -q -c sys/new origin/main",
+    "git checkout -b sys/new",
     "git merge-tree --write-tree --name-only origin/main HEAD",
     "git cherry-pick abc123",
     "cd /c/Workspace/growing-with-nuno/content && git status -s",
+    "git -C content log --oneline -2",
     "gh api repos/juanidives/growing-with-nuno",
+    "gh repo view juanidives/growing-with-nuno --json description",
     "git diff --stat",
-    "python - <<'EOF'\nprint('.env and git push origin main')\nEOF",
+    "git diff --name-status origin/main...HEAD",
+    "python - <<'EOF'\nprint('git push origin main')\nEOF",
     "ls -la",
     "py -3 - <<'EOF'\ntext = 'git or gh inside bash -c, eval and xargs'\nEOF\n.venv/Scripts/python scripts/lint_markdown.py",
+    # re-audit N8 false positives
+    'git commit -m "docs: single source of truth"',
+    'git commit -m "logs: B01-source.zip moved"',
+    'git commit -m "docs: eval notes"',
+    'git commit -m "scripts: guard blocks bash -c"',
+    'gh pr comment 12 --body "Adds the source list"',
+    "git ls-files | grep -l foo",
+    "git log --grep=rebase",
+    f'gh pr create --title "SYS · Bash and PowerShell guard" --body-file {BODY}',
+    "grep -c git README.md",
+    "git branch -r",
+    "git branch --show-current",
+    "git config --get remote.origin.url",
+    "git remote -v",
+    "git pull --ff-only",
+    "git stash -q",
+    "git log --all --name-only --format= | grep -E '(^|/)[.]env'",
+    "git push -q -u origin sys/x 2>&1; git log origin/sys/x -1 --oneline",
+]
+POWERSHELL_DENY = [
+    "git push --force origin main",
+    "Get-Content .env",
+    "Push-Location content; git push origin main",
+    "Set-Location content; git commit -am x",
 ]
 
-def run(cmd):
-    payload = json.dumps({"tool_name": "Bash", "tool_input": {"command": cmd}, "cwd": CWD})
-    out = subprocess.run([sys.executable, GUARD], input=payload, capture_output=True, text=True)
-    return "deny" in out.stdout, out.stdout.strip()
+
+def run(cmd, tool="Bash"):
+    payload = json.dumps({"tool_name": tool, "tool_input": {"command": cmd}, "cwd": CWD})
+    out = subprocess.run([sys.executable, GUARD], input=payload, capture_output=True, text=True, encoding="utf-8")
+    return "deny" in out.stdout, out.stdout.strip(), out.returncode
+
 
 bad = 0
 for c in DENY:
-    d, out = run(c)
+    d, out, rc = run(c)
     if not d:
-        bad += 1; print("SHOULD DENY:", repr(c))
+        bad += 1
+        print("SHOULD DENY:", repr(c))
+for c in POWERSHELL_DENY:
+    d, out, rc = run(c, "PowerShell")
+    if not d:
+        bad += 1
+        print("SHOULD DENY (PowerShell):", repr(c))
 for c in ALLOW:
-    d, out = run(c)
-    if d:
-        bad += 1; print("SHOULD ALLOW:", repr(c), "->", json.loads(out)["hookSpecificOutput"]["permissionDecisionReason"])
-# bad json fails closed
-out = subprocess.run([sys.executable, GUARD], input="not json", capture_output=True, text=True)
-if "deny" not in out.stdout:
-    bad += 1; print("SHOULD DENY bad JSON")
-print("cases:", len(DENY) + len(ALLOW) + 1, "failures:", bad)
+    d, out, rc = run(c)
+    if d or not out:
+        bad += 1
+        reason = json.loads(out)["hookSpecificOutput"]["permissionDecisionReason"] if d else "no output"
+        print("SHOULD ALLOW:", repr(c), "->", reason)
+for label, payload in (("bad JSON", "not json"), ("no command", json.dumps({"tool_name": "Bash", "tool_input": {}}))):
+    out = subprocess.run([sys.executable, GUARD], input=payload, capture_output=True, text=True)
+    if "deny" not in out.stdout:
+        bad += 1
+        print("SHOULD DENY:", label)
+total = len(DENY) + len(POWERSHELL_DENY) + len(ALLOW) + 2
+print("cases:", total, "failures:", bad)
 sys.exit(1 if bad else 0)

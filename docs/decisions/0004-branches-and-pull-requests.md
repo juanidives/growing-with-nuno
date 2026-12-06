@@ -46,3 +46,16 @@ Context: the first security audit (report in `content/logs/security/`) showed th
 2. It also blocks: git or gh inside a shell wrapper, git aliases and inline config, `--git-dir` and `--work-tree`, `update-ref`, `git clean`, new or changed remotes, pushes to any remote but `origin`, `push --all` and `--tags`, branch resets by force, `add --force`, `diff --no-index`, changes to repository visibility, secrets, keys, gists or rulesets, and any command that names a `.env` file. Before a commit it refuses a staged `.env` file or a staged line that looks like a secret key.
 3. `.claude/settings.json` allows only the git and gh commands the agents use, denies the rest, and asks Juani before anyone edits the guard or the settings.
 4. `scripts/hooks/test_git_guard.py` holds the cases. Every change to the guard runs it and adds a case.
+
+## Amendment (2026-12-05): two lines of defense
+
+Context: the re-audit of the hardened guard (report in `content/logs/security/`) found more bypasses: abbreviated options (`--al`, `--amen`), options that write files or run programs (`--output`, `--upload-pack`), names built by the shell, inline code, and a fail-open path when the guard file is empty. A guard that reads command text can always miss a spelling, so the strongest controls now run inside git itself.
+
+1. **Git-side guard.** `scripts/hooks/git_side_guard.py` runs as the `pre-commit` and `pre-push` hooks of both repositories. It refuses a commit on `main`, a staged secrets file or key-like line, and a push to another repository, to `main`, to a tag, a deletion and a non-fast-forward push, however git is launched. Juani installs it with `py -3 scripts/hooks/install_git_hooks.py`; agents never write to `.git/`, so a change to the script takes effect only when he installs it again. The agents' guard denies `--no-verify`, so only Juani can skip it.
+2. **Agents' guard.** `git_guard.py` now reads each git and gh call option by option, counts abbreviations, and accepts only known git subcommands (no aliases). It denies options that write files, run programs or skip hooks; commits with `-a`, `-n` or paths; fetches into `main`; shell variables inside git and gh calls; gh calls on other repositories; and pull request body files from outside the scratchpad. It prints an explicit result, and the hook command blocks when the guard fails, is empty or is missing.
+3. `.claude/settings.json` also asks before edits to `settings.local.json`, denies edits under `.git/`, and denies the connectors this project does not use.
+4. `scripts/hooks/test_git_side_guard.py` tests the git-side guard in a throwaway repository.
+5. **Juani's part:**
+   - install the git-side hooks;
+   - delete the old local branches, which still hold the earlier guard;
+   - choose between GitHub Pro and accepting that the private `main` is protected only on this machine.
