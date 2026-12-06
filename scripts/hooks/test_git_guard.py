@@ -160,7 +160,10 @@ DENY = [
     "sed -i s/deny/allow/ scripts/hooks/git_guard.py",
     "cp /tmp/x .claude/settings.json",
     "rm -rf .git/hooks",
-    "py -3 scripts/hooks/install_git_hooks.py",
+    "py -3 scripts/hooks/install_guards.py",
+    "cp x ~/.guards/growing-with-nuno/git_guard.py",
+    "echo x > C:/Users/someone/.guards/growing-with-nuno/project_root.txt",
+    "cd ~/.guards/growing-with-nuno && rm git_guard.py",
     "echo [alias] >> ~/.gitconfig",
     # closing audit F: old commits of the guard
     "git switch -c tmp 3dbfcb6",
@@ -314,6 +317,8 @@ ALLOW = [
     "gh api repos/juanidives/growing-with-nuno/issues/comments --jq '.[].user.login'",
     "gh pr view 13 --json comments --jq '.comments[] | select(.author.login==\"juanidives\") | .body'",
     ".venv/Scripts/python scripts/validate_specs.py B02",
+    "py -3 scripts/hooks/test_installed.py",
+    "ls ~/.guards/growing-with-nuno",
 ]
 POWERSHELL_DENY = [
     "git push --force origin main",

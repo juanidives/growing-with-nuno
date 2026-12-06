@@ -30,7 +30,7 @@ def write(path, text):
 
 
 def install(hooks):
-    """Same wrappers as install_git_hooks.py, but with this Python and this guard."""
+    """Same wrappers as install_guards.py, but with this Python and this guard."""
     os.makedirs(hooks, exist_ok=True)
     py, guard = sys.executable.replace("\\", "/"), GUARD.replace("\\", "/")
     for hook, args in (("pre-commit", "pre-commit"), ("pre-push", f"pre-push {NAME}"),

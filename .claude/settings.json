@@ -93,6 +93,8 @@
       "PowerShell(gh *)",
       "Edit(**/.git/**)",
       "Write(**/.git/**)",
+      "Edit(~/.guards/**)",
+      "Write(~/.guards/**)",
       "mcp__claude_ai_Google_Drive__trash_file",
       "mcp__claude_ai_Google_Drive__share_file",
       "mcp__claude_ai_Google_Drive__update_file",
@@ -125,7 +127,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "out=$(py -3 \"$CLAUDE_PROJECT_DIR/scripts/hooks/git_guard.py\") || exit 2; [ -n \"$out\" ] || exit 2; printf '%s' \"$out\"",
+            "command": "out=$(py -3 \"$USERPROFILE/.guards/growing-with-nuno/git_guard.py\") || exit 2; [ -n \"$out\" ] || exit 2; printf '%s' \"$out\"",
             "timeout": 120
           }
         ]
@@ -136,7 +138,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "py -3 \"$CLAUDE_PROJECT_DIR/scripts/hooks/retro_check.py\"",
+            "command": "f=\"$USERPROFILE/.guards/growing-with-nuno/retro_check.py\"; [ -f \"$f\" ] || exit 0; py -3 \"$f\"",
             "timeout": 30
           }
         ]
