@@ -30,7 +30,7 @@ Rules for every person and agent in this project. To change a rule, write a deci
 
 ## Repository layout
 
-```
+```text
 growing-with-nuno/            public: the system
 ├─ CLAUDE.md
 ├─ README.md
@@ -47,6 +47,7 @@ growing-with-nuno/            public: the system
 ├─ templates/            book_spec (+ schema), illustrations.csv, listing.yaml, gates.md
 ├─ scripts/              run with .venv/Scripts/python
 │   ├─ validate_specs.py  book specs against the schema, canon YAML parses
+│   ├─ lint_markdown.py   Markdown format (rules in .pymarkdown.json and .markdownlint.json)
 │   └─ hooks/            Claude Code hooks, standard library only
 ├─ n8n/
 └─ content/               private repository, ignored by the public one
@@ -86,7 +87,7 @@ growing-with-nuno/            public: the system
 
 ## Google Drive layout
 
-```
+```text
 Growing with Nuno/
 ├─ admin/        KDP account, tax, AI disclosure
 ├─ canon/

@@ -50,7 +50,7 @@ A brief Juani can approve at G1: the five core experiences of the book, the stor
 ## Closing the stage
 
 1. Every open decision is answered, or Juani defers it explicitly.
-2. Run `.venv/Scripts/python scripts/validate_specs.py Bnn` and fix every failure. Then run the `verifier` agent with the book id, stage `brief` and the files `brief/brief.md` and `book_spec.json`.
+2. Run `.venv/Scripts/python scripts/validate_specs.py Bnn` and `.venv/Scripts/python scripts/lint_markdown.py`, and fix every failure. Then run the `verifier` agent with the book id, stage `brief` and the files `brief/brief.md` and `book_spec.json`.
 3. Fix blockers and majors. List what stays open.
 4. Write the verifier summary and the open questions in the G1 section of `gates.md`.
 5. Open the pull requests as the `project-manager` skill describes (decision 0004). The PR body asks Juani for the G1 decision.

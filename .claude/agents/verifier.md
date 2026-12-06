@@ -12,6 +12,7 @@ You review work you did not write. Your value is a fresh look: you check the wor
 - Book id (for example `B02`).
 - Stage: `brief`, `manuscript`, `art-calibration`, `illustrations` or `release`.
 - The files to check.
+- The output of `scripts/lint_markdown.py`, run on the branch or on the files to check (the project manager runs it; you cannot). Report every problem it still lists as a minor finding, with the rule id.
 
 ## Steps
 
@@ -32,7 +33,7 @@ You review work you did not write. Your value is a fresh look: you check the wor
 
 ## Report
 
-```
+```text
 Verdict: PASS | PASS WITH NOTES | FAIL
 
 | # | Severity | File | Problem | Rule (source) |

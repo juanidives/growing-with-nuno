@@ -30,7 +30,8 @@ The book's `manuscript/`, `book_spec.json`, and the `planned` rows of `art/illus
    - Header: book id, title, status, sources, narrator voice in one line.
    - Front matter: copyright lines, dedication, welcome title and text.
    - One block per scene, in page order, grouped by the movements of the brief's story path:
-     ```
+
+     ```text
      ### S001
      Text: <final book text>
      Experience: <CD-Bnn-Enn, or "bridge">
@@ -39,6 +40,7 @@ The book's `manuscript/`, `book_spec.json`, and the `planned` rows of `art/illus
      Visual: <what the illustration shows, in one or two sentences, with room to color>
      Characters: <ids>   Location: <Lnn>
      ```
+
    - One block per activity: title, text, visual.
    - Back matter: closing line and the next-book page.
    - Open questions for G2, numbered, each with options and one recommendation.
@@ -71,7 +73,7 @@ The book's `manuscript/`, `book_spec.json`, and the `planned` rows of `art/illus
 
 ## Closing the stage
 
-1. Run `.venv/Scripts/python scripts/validate_specs.py Bnn` and fix every failure.
+1. Run `.venv/Scripts/python scripts/validate_specs.py Bnn` and `.venv/Scripts/python scripts/lint_markdown.py`, and fix every failure.
 2. Run the `verifier` agent with the book id, stage `manuscript` and the files `manuscript/manuscript.md`, `book_spec.json` and `art/illustrations.csv`. Fix blockers and majors.
 3. Run the `literary-reviewer` agent on the same files. The project manager saves its report as `reviews/YYYY-MM-DD-literary-review.md`. Apply the changes that make the text better without breaking a decision; list the rest as open questions. Never change text the reviewer says already works.
 4. The project manager writes both summaries and the open questions in the G2 section of `gates.md`.

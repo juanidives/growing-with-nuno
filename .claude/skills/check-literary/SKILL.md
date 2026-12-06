@@ -52,4 +52,3 @@ Source: `content/canon/editorial.md` (Readers)
 
 - Activities fit the suggested reader age.
 - Activities do not assume the reader's family.
-
