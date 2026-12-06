@@ -16,7 +16,19 @@ import subprocess
 import sys
 import time
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def project_root():
+    """The installed copy (outside the project) reads the project path that install_guards.py wrote next to it."""
+    marker = os.path.join(HERE, "project_root.txt")
+    if os.path.exists(marker):
+        with open(marker, encoding="utf-8") as f:
+            return f.read().strip()
+    return os.path.dirname(os.path.dirname(HERE))
+
+
+ROOT = project_root()
 CONTENT = os.path.join(ROOT, "content")
 MAX_COMMITS = 20
 MAX_HOURS = 48
@@ -68,7 +80,7 @@ GIT_STRING = re.compile(r"""['"](git|gh)(\.exe)?['"]""")
 EXPANSION = re.compile(r"\$[A-Za-z_{(]")
 MAIN_REF = re.compile(r"^(\+?)(\S*:)?(refs/)?(heads/)?main$")
 SAFE_REDIRECT = re.compile(r"\d?>&\d|&>\s*/dev/null|\d?>>?\s*(/dev/null|\$null|nul)\b", re.I)
-PROTECTED = re.compile(r"(?<![\w-])\.git(?![\w-])|scripts/hooks|\.claude/settings|\.gitconfig|git/config\b", re.I)
+PROTECTED = re.compile(r"(?<![\w-])\.git(?![\w-])|scripts/hooks|\.claude/settings|\.gitconfig|git/config\b|\.guards\b", re.I)
 PROTECTED_DIRS = ("scripts/hooks", ".claude", ".git")
 WRITE_WORDS = re.compile(r">|\btee\b|Out-File|Set-Content|Add-Content|Copy-Item|Move-Item|Remove-Item|New-Item|Rename-Item",
                          re.I)
@@ -158,7 +170,7 @@ def inside(path):
 def in_protected_dir(path):
     rel = os.path.relpath(path, os.path.normcase(ROOT)).replace("\\", "/") if inside(path) else ""
     return any(rel == d or rel.startswith(d + "/") or f"/{d}" in "/" + rel for d in PROTECTED_DIRS) or \
-        os.path.basename(path) == ".git"
+        os.path.basename(path) == ".git" or ".guards" in path.replace("\\", "/").split("/")
 
 
 def scratch_ok(path):

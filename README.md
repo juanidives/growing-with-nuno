@@ -119,7 +119,7 @@ growing-with-nuno/
 ├── scripts/
 │   ├── validate_specs.py      book specs against the schema; canon YAML parses
 │   ├── lint_markdown.py       Markdown format of the files changed on a branch
-│   └── hooks/                 agents' guard, git-side guard (pre-commit, pre-push), tests, retrospective check
+│   └── hooks/                 the two guards, their installer and tests, retrospective check (see its README)
 ├── n8n/                       exported workflows (none yet; next: gate and PR notices on WhatsApp)
 └── content/                   private repository, ignored here
 ```

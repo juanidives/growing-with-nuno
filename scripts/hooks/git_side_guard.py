@@ -1,7 +1,7 @@
 """Git-side guard: runs inside git as hooks of both repositories (decision 0004).
 
 It works however git is launched (any shell, any spelling, any tool), so it backs up git_guard.py.
-Installed by Juani with: py -3 scripts/hooks/install_git_hooks.py
+Installed by Juani with: py -3 scripts/hooks/install_guards.py
 Agents never edit .git/; a change here takes effect only when Juani installs it again.
 
 pre-commit:            refuses a commit on main, a staged .env file and a staged line that looks like a secret key.

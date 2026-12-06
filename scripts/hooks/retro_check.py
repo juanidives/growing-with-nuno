@@ -4,7 +4,19 @@ import json
 import os
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def project_root():
+    """The installed copy (outside the project) reads the project path that install_guards.py wrote next to it."""
+    marker = os.path.join(HERE, "project_root.txt")
+    if os.path.exists(marker):
+        with open(marker, encoding="utf-8") as f:
+            return f.read().strip()
+    return os.path.dirname(os.path.dirname(HERE))
+
+
+ROOT = project_root()
 LESSONS = os.path.join(ROOT, "content", "logs", "lessons.md")
 WATCHED = [".claude", "docs", "templates", "scripts", "content"]
 SKIP_DIRS = {".git", "usage", "__pycache__"}
