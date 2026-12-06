@@ -48,6 +48,7 @@ growing-with-nuno/            public: the system
 ├─ templates/            book_spec (+ schema), illustrations.csv, listing.yaml, gates.md
 ├─ scripts/              run with .venv/Scripts/python
 │   ├─ validate_specs.py  book specs against the schema, canon YAML parses
+│   ├─ finance.py         financial model: reads and writes content/finance/ (decision 0007)
 │   ├─ lint_markdown.py   Markdown format (rules in .pymarkdown.json and .markdownlint.json)
 │   └─ hooks/            the agents' guard and the git-side guard, their installer, tests and README; standard library only
 ├─ n8n/
@@ -79,6 +80,7 @@ growing-with-nuno/            public: the system
     │   └─ sessions/          one file per research conversation
     ├─ handover/              handover.md (role map) + original ChatGPT role texts, never edited
     ├─ gates.md               series gates (CD-B and later)
+    ├─ finance/             assumptions.yaml, expenses.csv, actuals.csv, reports/ (decision 0007)
     ├─ marketing/
     └─ logs/
         ├─ lessons.md         retrospectives (decision 0003)
@@ -106,7 +108,7 @@ Growing with Nuno/
 │       └─ release/2027-01-15/
 ├─ marketing/
 │   └─ campaigns/2026-12-launch-b01/
-├─ finance/      kdp-reports/ (exports as downloaded), financial-control
+├─ finance/      kdp-reports/ (exports as downloaded), financial-control (old sheet, history)
 └─ archive/      2026-12-legacy/: the old structure, read only
 ```
 
@@ -178,6 +180,7 @@ Book paths in this table are inside `content/books/Bnn-slug/`.
 | `stage-release` skill | `release/listing.yaml`, `cover/cover.md` |
 | `child-development-specialist` skill | `content/development/` |
 | `marketing` skill | `content/marketing/`; `marketing/` in Drive (decision 0006) |
+| `finance` skill | `content/finance/`; `finance/kdp-reports/` in Drive (decision 0007) |
 | Project manager | System files (skills, agents, checklists, scripts, templates, docs) under decision 0003; a book's `gates.md` and `reviews/`; `content/gates.md`; `content/handover/`; `content/logs/` |
 | `verifier` agent | Nothing. Its summary goes to `gates.md`; for marketing, to the campaign file |
 | `literary-reviewer` agent | Nothing. The project manager saves its report to the book's `reviews/` and a summary to `gates.md` |
@@ -213,7 +216,7 @@ Decision 0004.
 - At the end of a stage: the verifier checks the public diff against decision 0001, then the pull requests in each repository that changed. Title `B02 · G1 · Brief` (system work: `SYS · <what>`); body with what changed, the verifier report and the decision Juani must take.
 - Juani approves by merging. Comments are read with `gh` and fixed on the same branch.
 - Creative work and business data are committed in `content/`. System changes are committed in the root.
-- Message format: `<scope>: <what>`. In `content/` the scope is a book id (`B02`), `canon`, `development`, `handover`, `marketing` or `logs`. In the root it is `docs`, `scripts`, `templates`, `n8n` or `chore`. Example: `B02: G2 approved`.
+- Message format: `<scope>: <what>`. In `content/` the scope is a book id (`B02`), `canon`, `development`, `handover`, `marketing`, `finance` or `logs`. In the root it is `docs`, `scripts`, `templates`, `n8n` or `chore`. Example: `B02: G2 approved`.
 
 ## Decision records
 

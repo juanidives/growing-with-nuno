@@ -78,6 +78,7 @@ Each book moves through four stages. A stage ends with the verifier's report and
 | `stage-editorial` | Skill | Writes the storyboard and the book text from the approved brief and takes it to G2 |
 | `check-literary` | Checklist | Checks a manuscript against the written editorial and format rules |
 | `marketing` | Skill | Plans and prepares the marketing of published books: Amazon page, ads, social posts |
+| `finance` | Skill | Keeps margins, scenarios, cash and real results, so every plan uses the same numbers |
 | `check-creative` | Checklist | Checks marketing pieces before I see them |
 | `verifier` | Agent | Independent reviewer; reports problems and never edits a file |
 | `literary-reviewer` | Agent | Independent editor at G2, G3b and G4; reviews in seven passes, scene by scene, and never edits a file |

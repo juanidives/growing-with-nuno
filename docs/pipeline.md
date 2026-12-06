@@ -28,8 +28,10 @@ From the ChatGPT handover (`content/handover/handover.md`, build order approved 
 | `security-auditor` | Agent | Read-only security audit of both repositories, their history and GitHub settings. Runs monthly, before anything is made public, before each G4, and after a pull request that adds scripts, hooks, settings, dependencies or n8n workflows | Ready (built 2026-12-05) |
 | `marketing` | Skill | Marketing of published books, beside the stages (decision 0006) | Ready (built 2026-12-06, first use on B01) |
 | `check-creative` | Checklist | Marketing pieces, before Juani sees them | Ready (built 2026-12-06) |
-| `worldbuilding`, `finance` | Skills | After the pilot | Not started |
+| `finance` | Skill | Margins, scenarios, cash and real results of the whole series, before every money decision (decision 0007) | Ready (built 2026-12-06) |
+| `worldbuilding` | Skill | After the pilot | Not started |
 | `brand-studio` | Skill | Only if the work outgrows `marketing` (decision 0006) | Not started |
+| `scripts/finance.py` | Script | The financial model; data in `content/finance/` | Ready (built 2026-12-06) |
 | `scripts/validate_specs.py` | Script | Book specs against the schema, canon YAML parses; run at every stage close | Ready |
 | `scripts/lint_markdown.py` | Script | Markdown format of the files changed on the branch (bare URLs, fences, lists, headings); run before every pull request and at every stage close. Same switches as the editor's markdownlint (`.pymarkdown.json`, `.markdownlint.json`: line length, inline HTML and first-line heading are off). Skips the original handover role texts, which are never edited | Ready (built 2026-12-05) |
 
