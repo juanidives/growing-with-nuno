@@ -34,7 +34,8 @@ Rules for every person and agent in this project. To change a rule, write a deci
 growing-with-nuno/            public: the system
 ├─ CLAUDE.md
 ├─ README.md
-├─ requirements.txt      pinned packages for scripts/, installed in .venv/ (ignored)
+├─ requirements.txt      pinned packages for scripts/
+├─ requirements.lock     every package with hashes; install from it into .venv/ (ignored)
 ├─ .claude/
 │   ├─ settings.json
 │   ├─ agents/verifier.md
@@ -48,7 +49,7 @@ growing-with-nuno/            public: the system
 ├─ scripts/              run with .venv/Scripts/python
 │   ├─ validate_specs.py  book specs against the schema, canon YAML parses
 │   ├─ lint_markdown.py   Markdown format (rules in .pymarkdown.json and .markdownlint.json)
-│   └─ hooks/            Claude Code hooks, standard library only
+│   └─ hooks/            Claude Code hooks (Bash and PowerShell) and test_git_guard.py, standard library only
 ├─ n8n/
 └─ content/               private repository, ignored by the public one
     ├─ canon/
@@ -195,7 +196,7 @@ Book paths in this table are inside `content/books/Bnn-slug/`.
 
 ## n8n
 
-- Runs on `n8n.kailor.com.br`.
+- Runs on a self-hosted n8n. Its URL lives in the local secrets file, never in a public file (decision 0001, amendment).
 - No language-model calls during the pilot.
 - Notifications go to WhatsApp through Evolution API.
 - Workflows are exported as JSON to `n8n/`. URLs and tokens live in `.env`, never inside the JSON.
@@ -205,7 +206,7 @@ Book paths in this table are inside `content/books/Bnn-slug/`.
 Decision 0004.
 
 - Work happens on a branch, never on `main`: `bNN/gX-stage` for a stage (`b02/g1-brief`), `sys/<slug>` for system work outside a stage. Same branch name in the root and in `content/` when both change.
-- Agents commit and push freely on their branch. Forbidden: commit on or push to `main` (only `git pull --ff-only` there), force push, `rebase`, `reset --hard`, `commit --amend`, `filter-branch`, `filter-repo`, deleting branches or tags, merging, closing or approving pull requests, showing the GitHub token. `scripts/hooks/git_guard.py` blocks them.
+- Agents commit and push freely on their branch. Forbidden: commit on or push to `main` (only `git pull --ff-only` there), force push, `rebase`, `reset --hard`, `commit --amend`, `filter-branch`, `filter-repo`, deleting branches or tags, merging, closing or approving pull requests, showing the GitHub token, `git clean`, `update-ref`, new remotes, git aliases and inline config, pushing to any remote but `origin`, adding ignored files by force, and git or gh inside a shell wrapper (`bash -c`, `eval`). `scripts/hooks/git_guard.py` blocks them for Bash and PowerShell and fails closed; it also blocks any command that names a `.env` file and any commit that stages one or a secret key.
 - A branch with 20 commits or 48 hours without a pull request stops, and Juani is told.
 - Pull requests are grouped by approval effort (decision 0004, amendment): quick approvals (gate records, canon decided at a gate, docs, skills, handover, logs) in one pull request, opened as soon as ready; creative work Juani must read (manuscript, prompts, illustrations, listing) in its own. A commit holds one kind of change. No fixed number: split only where the approval effort differs, never one pull request per commit.
 - At the end of a stage: the verifier checks the public diff against decision 0001, then the pull requests in each repository that changed. Title `B02 · G1 · Brief` (system work: `SYS · <what>`); body with what changed, the verifier report and the decision Juani must take.
