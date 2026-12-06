@@ -37,3 +37,12 @@ Context: the private G2 pull request of B02 mixed the G1 record, the canon updat
 3. Creative work Juani must read (manuscript, prompts, illustrations, listing) goes in its own pull request.
 4. A commit holds one kind of change: never a gate record, canon, creative text and logs in the same commit.
 5. There is no fixed number of pull requests: the rule is judgment. Split only where the approval effort differs, and never open one pull request per commit.
+
+## Amendment (2026-12-05): a hardened guard
+
+Context: the first security audit (report in `content/logs/security/`) showed the guard could be bypassed with quotes, `bash -c`, git aliases, `--all` or another shell, and that `Bash(git *)` approved every git command.
+
+1. `git_guard.py` checks the command with quotes and escapes removed (commit messages and PR titles and bodies are still ignored), runs for Bash and PowerShell, and fails closed on any error.
+2. It also blocks: git or gh inside a shell wrapper, git aliases and inline config, `--git-dir` and `--work-tree`, `update-ref`, `git clean`, new or changed remotes, pushes to any remote but `origin`, `push --all` and `--tags`, branch resets by force, `add --force`, `diff --no-index`, changes to repository visibility, secrets, keys, gists or rulesets, and any command that names a `.env` file. Before a commit it refuses a staged `.env` file or a staged line that looks like a secret key.
+3. `.claude/settings.json` allows only the git and gh commands the agents use, denies the rest, and asks Juani before anyone edits the guard or the settings.
+4. `scripts/hooks/test_git_guard.py` holds the cases. Every change to the guard runs it and adds a case.

@@ -12,6 +12,7 @@ You review work you did not write. Your value is a fresh look: you check the wor
 - Book id (for example `B02`).
 - Stage: `brief`, `manuscript`, `art-calibration`, `illustrations` or `release`.
 - The files to check.
+- For a public diff: the `git diff --name-status` list of the branch. Check every added or changed file, and the content of any file deleted on the branch (the project manager passes it): a deleted file stays public in the history.
 - The output of `scripts/lint_markdown.py`, run on the branch or on the files to check (the project manager runs it; you cannot). Report every problem it still lists as a minor finding, with the rule id.
 
 ## Steps

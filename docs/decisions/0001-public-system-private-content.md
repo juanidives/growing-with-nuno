@@ -13,9 +13,9 @@ Requirements:
 | Question | Answer |
 | --- | --- |
 | Who sees it | Technical work: public. Creative work and business data: private. |
-| Where it runs | Juani's Windows PC (VS Code + Claude Code). n8n on kailor-server. |
-| Budget | Claude Pro and ChatGPT Plus, already paid. Image generation pilot capped at USD 50. |
-| If something is lost | Every file has a copy on GitHub or Google Drive. Secrets are backed up in Apple Passwords. |
+| Where it runs | Juani's Windows PC (VS Code + Claude Code). A self-hosted n8n; its URL lives in the local secrets file. |
+| Budget | Claude Pro and ChatGPT Plus, already paid. Image generation pilot with a cap recorded in `content/`. |
+| If something is lost | Every file has a copy on GitHub or Google Drive. Secrets are backed up in a password manager. |
 | Who edits | Agents write only inside their stage folders. Juani approves every gate. |
 | Language | Files in English. Conversation in Spanish or Portuguese. |
 
@@ -38,3 +38,10 @@ Ignoring the creative folders with `.gitignore` alone would hide them, but they 
 - `canon/series.yaml` moves to `content/canon/series.yaml`. It was never committed to the public repository.
 - Juani commits in two places: in `content/` when creative work changes, in the root when the system changes.
 - The public repository can become a portfolio case study after the B02 pilot.
+
+## Amendment (2026-12-05): no infrastructure or budget details in public files
+
+Context: the first security audit (report in `content/logs/security/`) found that this record and the conventions named the n8n host, the image budget and where secrets are backed up.
+
+1. Public files never name hosts, servers, IP addresses, budgets, prices or where secrets are kept. They say "self-hosted", "in the local secrets file" or "recorded in `content/`".
+2. The requirements table above and the n8n section of `docs/conventions.md` were reworded on this date. Earlier versions stay in the git history; the audit judged the risk low.

@@ -119,7 +119,7 @@ growing-with-nuno/
 ├── scripts/
 │   ├── validate_specs.py      book specs against the schema; canon YAML parses
 │   ├── lint_markdown.py       Markdown format of the files changed on a branch
-│   └── hooks/                 git guard and retrospective check (standard library only)
+│   └── hooks/                 git guard with its test cases, and retrospective check (standard library only)
 ├── n8n/                       exported workflows (none yet; next: gate and PR notices on WhatsApp)
 └── content/                   private repository, ignored here
 ```
@@ -134,12 +134,12 @@ Requires [uv](https://docs.astral.sh/uv/) and [Claude Code](https://claude.com/c
 
 ```bash
 uv venv
-uv pip install -r requirements.txt
+uv pip install --require-hashes -r requirements.lock
 .venv/Scripts/python scripts/validate_specs.py
 .venv/Scripts/python scripts/lint_markdown.py
 ```
 
-Scripts run with `.venv/Scripts/python`. Hooks in `scripts/hooks/` use only the standard library and run with the system Python. A new package enters `requirements.txt`, pinned, only with the script that uses it.
+Scripts run with `.venv/Scripts/python`. Hooks in `scripts/hooks/` use only the standard library and run with the system Python (`py -3`). A new package enters `requirements.txt`, pinned, only with the script that uses it; then `uv pip compile requirements.txt -o requirements.lock --generate-hashes` refreshes the lock file.
 
 The `content/` repository is private. Without it, the system files, templates and scripts can still be read and reused.
 
