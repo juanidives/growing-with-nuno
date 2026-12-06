@@ -49,7 +49,7 @@ growing-with-nuno/            public: the system
 ├─ scripts/              run with .venv/Scripts/python
 │   ├─ validate_specs.py  book specs against the schema, canon YAML parses
 │   ├─ lint_markdown.py   Markdown format (rules in .pymarkdown.json and .markdownlint.json)
-│   └─ hooks/            Claude Code hooks (Bash and PowerShell), the git-side guard and its installer, tests; standard library only
+│   └─ hooks/            the agents' guard and the git-side guard, their installer, tests and README; standard library only
 ├─ n8n/
 └─ content/               private repository, ignored by the public one
     ├─ canon/
