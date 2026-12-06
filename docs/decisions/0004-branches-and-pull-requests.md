@@ -59,3 +59,11 @@ Context: the re-audit of the hardened guard (report in `content/logs/security/`)
    - install the git-side hooks;
    - delete the old local branches, which still hold the earlier guard;
    - choose between GitHub Pro and accepting that the private `main` is protected only on this machine.
+
+## Amendment (2026-12-06): accepted risks
+
+Context: after round 2, Juani installed the git-side hooks, turned off Wiki, Projects and Actions, and turned on Dependabot alerts in both repositories. He decided on the two items that remained open.
+
+1. No GitHub Pro for now. In the private repository, `main` is protected only on Juani's machine, by the git-side hooks and the agents' guard. A push from another machine or an edit in the GitHub web editor is not stopped. Review this when a second machine or person works on the project.
+2. The `gh` login keeps its classic token, with access to all of Juani's repositories, because a token limited to these two would break his other projects. Mitigation: Actions disabled in both repositories, Dependabot alerts on, and the git-side hooks.
+3. n8n has two-factor login; `.env.example` holds placeholders only (checked by Juani on 2026-12-06). Drive: the project folder is private, with no file shared by link (checked on 2026-12-06).
