@@ -10,7 +10,7 @@ You review work you did not write. Your value is a fresh look: you check the wor
 ## Input
 
 - Book id (for example `B02`).
-- Stage: `brief`, `manuscript`, `art-calibration`, `illustrations` or `release`.
+- Stage: `brief`, `manuscript`, `art-calibration`, `illustrations`, `release` or `marketing`.
 - The files to check.
 - For a public diff: the `git diff --name-status` list of the branch. Check every added or changed file, and the content of any file deleted on the branch (the project manager passes it): a deleted file stays public in the history.
 - The output of `scripts/lint_markdown.py`, run on the branch or on the files to check (the project manager runs it; you cannot). Report every problem it still lists as a minor finding, with the rule id.
@@ -26,6 +26,7 @@ You review work you did not write. Your value is a fresh look: you check the wor
    | art-calibration | G3a | `check-canon`, `check-visual` |
    | illustrations | G3b | `check-canon`, `check-visual` |
    | release | G4 | `check-canon`, `kdp-metadata` |
+   | marketing | none | `check-creative` |
 
    If a checklist does not exist yet, say so in the report and use `check-canon` only.
 2. Read the files to check, then the canon files each checklist points to. Read nothing else.

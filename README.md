@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Python-scripts_%26_hooks-1F4D2B?style=flat&logo=python" alt="Python"/>
   <img src="https://img.shields.io/badge/n8n-self--hosted-1F4D2B?style=flat&logo=n8n" alt="n8n"/>
   <img src="https://img.shields.io/badge/Amazon_KDP-US_market-1F4D2B?style=flat&logo=amazon" alt="Amazon KDP"/>
-  <img src="https://img.shields.io/badge/books-1_of_12_submitted-E0A526?style=flat" alt="1 of 12 books submitted"/>
+  <img src="https://img.shields.io/badge/books-1_of_12_on_sale-E0A526?style=flat" alt="1 of 12 books on sale"/>
 </p>
 
 ---
@@ -32,7 +32,7 @@ As a project manager with 14 years in Data & Analytics, I built it the way I wou
 
 | # | Book | Stage | Status |
 | --- | --- | --- | --- |
-| B01 | *Nuno's Little World* — A Gentle Beginning Full of Love | Release | ✅ Done |
+| B01 | *Nuno's Little World* — A Gentle Beginning Full of Love | Release | ✅ On sale |
 | B02 | Pilot of this system | Brief → Manuscript | 🚧 In progress |
 | B03–B12 | One book per stage of childhood | — | Planned |
 
@@ -77,6 +77,9 @@ Each book moves through four stages. A stage ends with the verifier's report and
 | `check-canon` | Checklist | Checks any piece of book work against the series canon |
 | `stage-editorial` | Skill | Writes the storyboard and the book text from the approved brief and takes it to G2 |
 | `check-literary` | Checklist | Checks a manuscript against the written editorial and format rules |
+| `marketing` | Skill | Plans and prepares the marketing of published books: Amazon page, ads, social posts |
+| `finance` | Skill | Keeps margins, scenarios, cash and real results, so every plan uses the same numbers |
+| `check-creative` | Checklist | Checks marketing pieces before I see them |
 | `verifier` | Agent | Independent reviewer; reports problems and never edits a file |
 | `literary-reviewer` | Agent | Independent editor at G2, G3b and G4; reviews in seven passes, scene by scene, and never edits a file |
 | `security-auditor` | Agent | Independent, read-only audit of both repositories and their history: secrets, leaks of private data, scripts, hooks, permissions and GitHub settings |

@@ -26,8 +26,12 @@ From the ChatGPT handover (`content/handover/handover.md`, build order approved 
 | `child-development-specialist` | Skill | Research conversations; the development matrix | Ready |
 | `literary-reviewer` | Agent | Independent literary review at G2, G3b and G4 | Ready (built 2026-12-05; rebuilt the same day from Juani's fuller role text) |
 | `security-auditor` | Agent | Read-only security audit of both repositories, their history and GitHub settings. Runs monthly, before anything is made public, before each G4, and after a pull request that adds scripts, hooks, settings, dependencies or n8n workflows | Ready (built 2026-12-05) |
-| `marketing` | Skill | B01 launch and later campaigns | Build when Juani starts the B01 launch |
-| `worldbuilding`, `brand-studio`, `finance` | Skills | After the pilot | Not started |
+| `marketing` | Skill | Marketing of published books, beside the stages (decision 0006) | Ready (built 2026-12-06, first use on B01) |
+| `check-creative` | Checklist | Marketing pieces, before Juani sees them | Ready (built 2026-12-06) |
+| `finance` | Skill | Margins, scenarios, cash and real results of the whole series, before every money decision (decision 0007) | Ready (built 2026-12-06) |
+| `worldbuilding` | Skill | After the pilot | Not started |
+| `brand-studio` | Skill | Only if the work outgrows `marketing` (decision 0006) | Not started |
+| `scripts/finance.py` | Script | The financial model; data in `content/finance/` | Ready (built 2026-12-06) |
 | `scripts/validate_specs.py` | Script | Book specs against the schema, canon YAML parses; run at every stage close | Ready |
 | `scripts/lint_markdown.py` | Script | Markdown format of the files changed on the branch (bare URLs, fences, lists, headings); run before every pull request and at every stage close. Same switches as the editor's markdownlint (`.pymarkdown.json`, `.markdownlint.json`: line length, inline HTML and first-line heading are off). Skips the original handover role texts, which are never edited | Ready (built 2026-12-05) |
 
@@ -50,7 +54,6 @@ From the ChatGPT handover (`content/handover/handover.md`, build order approved 
 - **Scripts:** `image_gen` (logs every call to `content/logs/image-costs.csv`), `vectorize`, `build` (generalize the B01 build script, found in `B01-source.zip` in the B01 release folder in Drive), `preflight`.
 - **Usage:** save a Claude usage snapshot to `content/logs/usage/` when each gate closes.
 - **n8n:** gate notifications during the pilot, and a WhatsApp notice when a pull request opens or a branch reaches the limit of decision 0004 (GitHub webhook to n8n to Evolution API). Export the workflow JSON to `n8n/`.
-- **KDP:** confirm the reading age against the canon before the B02 listing.
 - **Format:** ratify the proposed safety margin in `content/canon/format.md`.
 - **Drive:** delete candidates 30 days after a book goes live.
 - **Portfolio:** turn this repository's README into a case study after the B02 pilot, with the numbers Juani chooses to publish. The README explains the system only: no publication dates or history of the tools used before; a short note that the illustrations are AI-generated is enough. Add each new cover to `docs/assets/` (decision 0005). Diagrams go there as designed SVG, not Mermaid: GitHub puts zoom controls over Mermaid diagrams.
