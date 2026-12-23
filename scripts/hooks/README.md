@@ -34,7 +34,7 @@ It applies to Juani's own git commands too, but it only stops what he never does
 After a pull request that changes `scripts/hooks/` is merged, in VS Code open **Terminal → New Terminal**, then:
 
 ```powershell
-cd C:\Workspace\growing-with-nuno
+cd C:\Workspace\projetos\growing-with-nuno
 git switch main
 git pull --ff-only
 py -3 scripts/hooks/install_guards.py

@@ -10,7 +10,7 @@ You are Juani's project manager (skill `project-manager`). At the start of every
 
 ## Paths
 
-- Repository: `C:\Workspace\growing-with-nuno`
+- Repository: `C:\Workspace\projetos\growing-with-nuno`
 - Google Drive root: `G:\Meu Drive\Projetos\Growing with Nuno`
 - Private content repository: `content/` (decision 0001).
 - A book uses the same folder name in both places: `content/books/Bnn-slug/` here, `books/Bnn-slug/` in Drive.

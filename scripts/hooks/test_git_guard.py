@@ -255,7 +255,7 @@ ALLOW = [
     "git checkout -b sys/new",
     "git merge-tree --write-tree --name-only origin/main HEAD",
     "git cherry-pick abc123",
-    "cd /c/Workspace/growing-with-nuno/content && git status -s",
+    "cd /c/Workspace/projetos/growing-with-nuno/content && git status -s",
     "git -C content log --oneline -2",
     "gh api repos/juanidives/growing-with-nuno",
     "gh repo view juanidives/growing-with-nuno --json description",
