@@ -68,7 +68,7 @@ At the end of every work session and at every gate (decision 0003):
 
 Steps first, numbered, then one or two lines of why. Each step says:
 
-- where: the app and how to open it (VS Code: **Terminal → New Terminal**, a PowerShell prompt), and the folder (`cd C:\Workspace\growing-with-nuno` as the first command);
+- where: the app and how to open it (VS Code: **Terminal → New Terminal**, a PowerShell prompt), and the folder (`cd C:\Workspace\projetos\growing-with-nuno` as the first command);
 - what: commands in a `powershell` block, ready to paste, one per line, in PowerShell syntax (`\` in paths, no `sh`);
 - how to check: a command that creates nothing and the output he should see.
 
