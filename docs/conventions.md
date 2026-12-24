@@ -92,7 +92,7 @@ growing-with-nuno/            public: the system
 ## Google Drive layout
 
 ```text
-Growing with Nuno/
+growing-with-nuno/
 ├─ admin/        KDP account, tax, AI disclosure
 ├─ canon/
 │   ├─ characters/   reference sheets CB001 to CB016
